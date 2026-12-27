@@ -48,9 +48,8 @@ const CLIENT_CONFIG = {
   city: "Planet Mall, Sevoke Rd, Siliguri, West Bengal",
   fullAddress:
     "Lower Ground Floor, Planet Mall, Sevoke Rd, near Cosmos Mall, Ward 41, Don Bosco Colony, Siliguri, West Bengal 734001",
-  // TODO: client ka exact reception phone number yahan fill kar sakte hain (khali rakhne par Call/WhatsApp auto-hide hoga)
-  phone: "",
-  cleanPhone: "",
+  phone: "+919547999601",
+  cleanPhone: "919547999601",
   logoUrl: "/logo.png", // /public/logo.png (na ho to ND monogram dikhega)
   logoInitials: "ND",
   googleReviewUrl:
@@ -1016,7 +1015,7 @@ END:VCARD`;
         </div>
 
         {/* =========================================
-            QUICK ACTIONS (ACTIVE LINKS AUTO-LAYOUT)
+            QUICK ACTIONS (4 DEFAULT TOP + 4 SOCIAL/WEB BOTTOM)
             ========================================= */}
         <div className="quick-actions-card">
           <div className="soft-action-grid">
@@ -1119,7 +1118,9 @@ END:VCARD`;
                   <span className="icon-tag">Directions</span>
                 </a>
               )}
+            </div>
 
+            <div className="action-row-lower">
               {CLIENT_CONFIG.instagramUrl?.trim() && (
                 <a
                   href={CLIENT_CONFIG.instagramUrl.trim()}
@@ -1148,6 +1149,29 @@ END:VCARD`;
                     </svg>
                   </div>
                   <span className="icon-tag">Instagram</span>
+                </a>
+              )}
+
+              {CLIENT_CONFIG.facebookUrl?.trim() && (
+                <a
+                  href={CLIENT_CONFIG.facebookUrl.trim()}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="soft-circle-action"
+                >
+                  <div className="icon-disc">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.85"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M17.5 3h-2.8a4.7 4.7 0 0 0-4.7 4.7v2.8H7v3.6h3V21h3.7v-6.9h3l.8-3.6h-3.8V7.8c0-.7.5-1.2 1.2-1.2h2.6V3z" />
+                    </svg>
+                  </div>
+                  <span className="icon-tag">Facebook</span>
                 </a>
               )}
 
@@ -2701,13 +2725,18 @@ END:VCARD`;
           width: 100%;
         }
 
-        .action-row-upper {
+        .action-row-upper,
+        .action-row-lower {
           display: flex;
           flex-wrap: nowrap;
           justify-content: center;
           align-items: flex-start;
           gap: 6px;
           width: 100%;
+        }
+
+        .action-row-lower:empty {
+          display: none;
         }
 
         .soft-circle-action {
@@ -3283,7 +3312,8 @@ END:VCARD`;
             font-size: 9px;
           }
 
-          .action-row-upper {
+          .action-row-upper,
+          .action-row-lower {
             gap: 4px;
           }
         }

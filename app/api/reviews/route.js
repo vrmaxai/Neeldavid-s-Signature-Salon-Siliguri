@@ -5,60 +5,30 @@ export const dynamic = 'force-dynamic';
 export const maxDuration = 30;
 
 /* =====================================================================
-   SETTINGS (Cost Optimized, Fast & Hard-Locked Model)
+   SETTINGS (Fast, Thinking-Safe & Strict Anti-Repetition)
    ===================================================================== */
-const MODEL = 'gemini-3.5-flash-lite'; // Hard-locked: sabse fast aur sasta model
-const MAX_ROUNDS = 2;                   // 1 single call; fail hone par sirf 1 retry round
-const CALL_TIMEOUT_MS = 12000;          // 12 second timeout
-const MAX_OUTPUT_TOKENS = 560;          // 1 to 8 lines ke liye proper token cap
-const HISTORY_SIZE = 120;               // Server memory: pichhle 120 reviews track honge
-const RECENT_WINDOW = 25;               // Lagatar 25-50 reviews me pattern repeat nahi hoga
+const MODEL = 'gemini-3.5-flash-lite';
+const MAX_ROUNDS = 3;
+const CALL_TIMEOUT_MS = 12000;
+const MAX_OUTPUT_TOKENS = 600;
+const HISTORY_SIZE = 120;
+const RECENT_WINDOW = 25;
 
 /* =====================================================================
-   BUSINESS PACK  (Client: Neeldavid's Signature Salon, Siliguri)
+   BUSINESS PACK — Neeldavid's Signature Salon, Siliguri
    Verified Address: Lower Ground Floor, Planet Mall, Sevoke Rd,
                      near Cosmos Mall, Ward 41, Don Bosco Colony,
                      Siliguri, West Bengal 734001
-   Place ID: ChIJLeAuyqpB5DkRQyleEYGfJFo | Rating: 5.0★ (15 Reviews)
-   Timings: Mon–Sun 11:00 AM – 8:30 PM (Walk-ins & Appointments)
-   Website: https://www.neeldavidsignaturesalon.com/ | IG: @neeldavidsiliguri
-   Brand: Unisex Luxury Salon under Neeldavid brand (founded by Neeldavid Katwal)
-   100% Verified Services & Specialties from Google Profile & Catalog:
-   1. Haircuts, Styling & Blowouts:
-      - Trendsetting cuts, tailored finishes, blowouts & consultation-led styling
-   2. Hair Color (Highlights, Balayage, Global & Root Touch-Ups):
-      - Vibrant global hair color, highlights, balayage & root touch-ups
-   3. Keratin, Smoothening, Botox & Nanoplastia:
-      - Intensive hair treatments: keratin, smoothening, Botox & Nanoplastia-style hair care
-   4. Hair Spa & Scalp Nourishment:
-      - Relaxing hair spa sessions for shine, softness & healthy scalp
-   5. Men's Cuts & Beard Grooming:
-      - Relaxed, attentive chair-side men's haircuts & sharp beard styling
-   6. Skin Care, Glass-Skin Facials, Clean-Ups & D-Tan:
-      - Glass-skin glow facials, rejuvenating facials, clean-ups & face de-tanning (D-tan)
-   7. Bridal, Party, Event & Shoot Makeup:
-      - Flawless bridal makeup, party makeup, occasion & shoot makeup applications
-   8. Nails, Manicures, Pedicures, Waxing & Threading:
-      - Manicures, pedicures, nail art & nail extensions, hygienic waxing & threading
-   9. Luxury Mall Ambience, Hygiene & Perks:
-      - Polished sage-emerald & gold luxury interior inside Planet Mall,
-        spotless hygiene, Wi-Fi & smooth card/UPI payments
+   Place ID: ChIJLeAuyqpB5DkRQyleEYGfJFo | Mon–Sun 11:00 AM – 8:30 PM
    ===================================================================== */
-const OWNER_NAME = process.env.OWNER_NAME || "Neeldavid's Signature Salon team";
 const SHOP_WORD = 'unisex luxury hair, beauty and grooming salon';
-const PRODUCT_WORD = "a haircut & blowout, highlights or balayage, keratin/smoothening, Hair Botox or Nanoplastia, hair spa, men's haircut & beard grooming, glass-skin facial & D-tan, bridal/party makeup, nail art & extensions or waxing/threading";
+const VENUE_ONLY_ABOUT =
+  "5.0-star unisex luxury salon on Lower Ground Floor, Planet Mall, Sevoke Rd (near Cosmos Mall), Ward 41, Don Bosco Colony, Siliguri, West Bengal 734001 (open Mon–Sun 11 AM – 8:30 PM), known for spotless hygiene, consultation-led stylists, Wi-Fi and smooth card/UPI payments.";
+const FULL_ABOUT =
+  "5.0-star unisex luxury beauty and grooming salon on Lower Ground Floor, Planet Mall, Sevoke Rd (near Cosmos Mall), Ward 41, Don Bosco Colony, Siliguri, West Bengal 734001 (open Mon–Sun 11 AM – 8:30 PM), offering trendsetting haircuts & blowouts, highlights, balayage & global hair color, hair spa, keratin, smoothening, Hair Botox & Nanoplastia, men's cuts & beard grooming, glass-skin facials, clean-ups & D-tan, bridal/party/shoot makeup, nail art & extensions, manicures & pedicures, waxing & threading, Wi-Fi and card/UPI payments.";
+const PRODUCT_WORD =
+  "a haircut & blowout, highlights or balayage, keratin/smoothening, Hair Botox or Nanoplastia, hair spa, men's haircut & beard grooming, glass-skin facial & D-tan, bridal/party makeup, nail art & extensions, manicure & pedicure, or waxing & threading";
 
-// Complete Salon Service Category groups (MODEL_SERIES):
-const MODEL_SERIES = [
-  { n: 'haircut|styling|blowout|trim|hair transformation',                     w: 10, variants: [['Trendsetting Haircut & Blowout', 5], ['Consultation-Led Hair Styling', 4]] },
-  { n: 'color|colour|highlights|balayage|global color|root touch',             w: 10, variants: [['Highlights & Balayage', 5], ['Global Hair Color & Root Touch-Up', 4]] },
-  { n: 'keratin|smoothening|botox|nanoplastia|hair spa|frizz',                 w: 10, variants: [['Keratin & Smoothening Treatment', 5], ['Hair Botox & Nanoplastia Care', 5], ['Rejuvenating Hair Spa', 4]] },
-  { n: 'men|mens|beard|grooming|fade|chair-side',                              w: 9,  variants: [["Men's Haircut & Beard Grooming", 5]] },
-  { n: 'facial|glass skin|clean-up|d-tan|de-tan|makeup|bridal|party',          w: 9,  variants: [['Glass-Skin Facial & Face D-Tan', 5], ['Bridal, Party & Event Makeup', 5]] },
-  { n: 'nail|nails|manicure|pedicure|nail art|extensions|waxing|threading',    w: 8,  variants: [['Manicure, Pedicure & Nail Art/Extensions', 5], ['Hygienic Waxing & Threading', 3]] },
-];
-
-// Dedicated Local SEO Keywords covering Planet Mall, Sevoke Rd, Cosmos Mall, Don Bosco Colony & Siliguri
 const SEO_KEYWORDS = [
   'best unisex salon in Planet Mall Siliguri',
   "Neeldavid's Signature Salon Siliguri",
@@ -71,11 +41,11 @@ const SEO_KEYWORDS = [
   'glass skin facial and D-tan on Sevoke Road Siliguri',
   'bridal and party makeup salon in Siliguri 734001',
   'nail art and extensions in Planet Mall Siliguri',
-  'luxury unisex salon in Don Bosco Colony Siliguri',
-  'hair spa and global hair color in Siliguri',
+  'manicure and pedicure salon in Planet Mall Siliguri',
+  'hair spa salon in Planet Mall Siliguri',
   'hygienic waxing and threading salon on Sevoke Rd',
+  'luxury unisex salon in Don Bosco Colony Siliguri',
   'top rated beauty salon in Ward 41 Siliguri',
-  'best luxury grooming salon in Siliguri West Bengal',
 ];
 
 const KEYWORD_PLACEMENTS = [
@@ -85,261 +55,565 @@ const KEYWORD_PLACEMENTS = [
   'wherever it blends most naturally into a sentence',
 ];
 
-// Topics: id, prompt text, aur check regex — 100% matched to Neeldavid's Signature Salon Siliguri
+/* =====================================================================
+   TOPICS (Used when user selects "All" — rotates across all 15 topics)
+   ===================================================================== */
 const TOPICS = {
   location: {
     id: 'location',
-    text: 'the convenient mall location: Lower Ground Floor inside Planet Mall on Sevoke Road near Cosmos Mall in Ward 41, Don Bosco Colony, Siliguri 734001',
-    must: /siliguri|planet mall|sevoke|cosmos mall|don bosco|ward 41|west bengal|734001|location|mall/i,
+    text: 'convenient Lower Ground Floor location inside Planet Mall on Sevoke Road near Cosmos Mall, Siliguri',
+    must: /siliguri|planet mall|sevoke|cosmos mall|don bosco|ward 41|location|mall/i,
   },
   haircuts_blowouts: {
     id: 'haircuts_blowouts',
-    text: 'trendsetting haircuts, styling and blowouts: tailored cut suited to face shape with bouncy, polished blowout finish',
-    must: /haircut|haircuts|cut|cuts|styling|blowout|bouncy|finish|hair/i,
+    text: 'trendsetting haircuts, styling and bouncy blowouts tailored to face shape',
+    must: /haircut|haircuts|cut|cuts|styling|blowout|blow dry|blow-dry|bouncy|hair/i,
   },
   color_balayage: {
     id: 'color_balayage',
-    text: 'vibrant hair coloring: natural-looking highlights, blended balayage, global hair color and clean root touch-ups without brassiness or dryness',
-    must: /color|colour|highlights|balayage|global|root touch|shade|vibrant|hair/i,
+    text: 'vibrant hair coloring: highlights, blended balayage, global hair color and clean root touch-ups',
+    must: /color|colour|highlights|balayage|global|root touch|shade/i,
   },
   keratin_smoothening: {
     id: 'keratin_smoothening',
-    text: 'keratin and smoothening treatments: silky, manageable, frizz-free hair with natural movement and lasting shine',
-    must: /keratin|smoothening|smooth|silky|frizz|shine|manageable|treatment/i,
+    text: 'keratin and smoothening treatments for silky, frizz-free, manageable hair',
+    must: /keratin|smoothening|smooth|silky|frizz/i,
   },
   botox_nanoplastia: {
     id: 'botox_nanoplastia',
-    text: 'Hair Botox and Nanoplastia-style intensive care: deep nourishment that revives dry, damaged hair into glossy, soft strands',
-    must: /botox|nanoplastia|repair|nourish|glossy|soft|shine|treatment|hair/i,
+    text: 'Hair Botox and Nanoplastia-style intensive care for deep repair and glossy strands',
+    must: /botox|nanoplastia/i,
   },
   hair_spa: {
     id: 'hair_spa',
-    text: 'rejuvenating hair spa sessions: soothing scalp massage and deep conditioning that leaves hair refreshed, soft and healthy',
-    must: /hair spa|spa|scalp|massage|conditioning|soft|relax|refreshed/i,
+    text: 'rejuvenating hair spa sessions with soothing scalp massage and deep nourishment',
+    must: /hair spa|spa|scalp|nourish|conditioning/i,
   },
   mens_grooming: {
     id: 'mens_grooming',
-    text: "men's haircuts and beard grooming: relaxed, attentive chair-side styling with sharp fades, neat beard shaping and zero rush",
-    must: /men|mens|men's|beard|grooming|fade|haircut|chair-side|sharp/i,
+    text: "relaxed, attentive chair-side men's haircuts, sharp fades and neat beard grooming",
+    must: /men|mens|men's|beard|grooming|fade/i,
   },
   facials_dtan: {
     id: 'facials_dtan',
-    text: 'rejuvenating skin care and facials: glass-skin glow facials, refreshing clean-ups and effective face de-tanning (D-tan) with gentle products',
-    must: /facial|facials|glass-skin|glass skin|glow|clean-up|cleanup|d-tan|de-tan|skin/i,
+    text: 'glass-skin glow facials, refreshing clean-ups and effective face D-tan treatments',
+    must: /facial|facials|glass[- ]skin|clean[- ]?up|d[- ]?tan|de[- ]?tan|skin/i,
   },
   bridal_party_makeup: {
     id: 'bridal_party_makeup',
-    text: 'bridal, party, event and shoot makeup: polished, skin-like long-lasting makeup tailored to the outfit and occasion',
-    must: /makeup|bridal|party|event|shoot|glam|flawless|look|occasion/i,
+    text: 'flawless bridal, party, event and shoot makeup tailored to skin tone and outfit',
+    must: /makeup|bridal|party|glam|shoot/i,
   },
-  nails_mani_pedi: {
-    id: 'nails_mani_pedi',
-    text: 'manicures, pedicures, nail art and extensions: relaxing hand/foot care and neat, trendy nail art or extensions with clean finish',
-    must: /nail|nails|nail art|extension|extensions|manicure|pedicure|neat/i,
+  nail_art_extensions: {
+    id: 'nail_art_extensions',
+    text: 'trendy nail art, clean gel polish and long-lasting nail extensions',
+    must: /nail art|nail extension|extensions|gel polish|gel nail|nails/i,
+  },
+  manicure_pedicure: {
+    id: 'manicure_pedicure',
+    text: 'relaxing manicures, soothing pedicures and hygienic hand and foot care',
+    must: /manicure|pedicure|mani[- ]?pedi|cuticle|hand|foot/i,
   },
   waxing_threading: {
     id: 'waxing_threading',
-    text: 'hygienic waxing and precision threading: gentle, clean and comfortable personal grooming with fresh disposable supplies',
-    must: /waxing|wax|threading|eyebrow|brows|gentle|hygien|clean/i,
+    text: 'gentle, hygienic waxing and clean precision eyebrow threading',
+    must: /waxing|wax|threading|eyebrow|brows/i,
   },
   consultation_stylists: {
     id: 'consultation_stylists',
-    text: 'consultation-led styling and attentive stylists: stylists listen carefully, suggest what genuinely suits your hair/skin and never rush chair-side service',
-    must: /consult|consultation|stylist|stylists|staff|team|attentive|polite|listen|suggest|relaxed/i,
+    text: 'consultation-led styling where skilled stylists listen patiently and never rush',
+    must: /consult|consultation|stylist|stylists|staff|team|attentive|polite|listen/i,
   },
   hygiene_luxury_perks: {
     id: 'hygiene_luxury_perks',
-    text: 'polished luxury mall ambience, spotless hygiene and modern perks: gleaming clean setup inside Planet Mall with Wi-Fi and smooth card/UPI payments',
-    must: /hygien|clean|luxury|ambience|ambiance|wi-fi|wifi|upi|card|payment|mall|polished/i,
+    text: 'polished luxury mall salon ambience, spotless hygiene, Wi-Fi and smooth card/UPI payments',
+    must: /hygien|clean|spotless|luxury|ambience|ambiance|wi-fi|wifi|upi|card|vibe/i,
   },
   repeat: {
     id: 'repeat',
-    text: 'trusted go-to luxury salon in Siliguri: delighted with the signature experience and gladly returning for future hair and beauty visits',
-    must: /again|regular|always|often|repeat|recommend|favourite|favorite|signature/i,
+    text: 'trusted luxury salon in Planet Mall Siliguri that makes you want to come back again',
+    must: /again|regular|always|repeat|recommend|favourite|favorite|signature/i,
   },
 };
 
-// 14 Synced Short Chips (All + 13 specific services/highlights) — 100% synced with page.js
+const ALL_TOPICS = Object.keys(TOPICS);
+
+/* =====================================================================
+   STRICT 14 SPECIFIC CHIPS (100% EXACT MATCH WITH page.js)
+   NOTE: "All" is intentionally NOT in CHIPS so "All" triggers full
+   15-topic rotation via chooseTopic(). Every specific chip below is
+   STRICTLY LOCKED with its own must, forbid, personas, openers & SEO.
+   ===================================================================== */
 const CHIPS = {
-  'All': {
-    id: 'chip_all',
-    text: "overall unisex luxury salon, hair transformation, coloring, treatments, skin, makeup, nails and grooming experience at Neeldavid's Signature Salon Siliguri",
-    must: /salon|hair|haircut|color|balayage|keratin|botox|nanoplastia|spa|beard|facial|d-tan|makeup|nail|waxing|planet mall|sevoke|siliguri/i,
-  },
   'Haircuts & Blowouts': {
     id: 'chip_haircuts',
     text: 'trendsetting haircuts, tailored finishes, consultation-led styling and bouncy blowouts',
-    must: /haircut|haircuts|cut|cuts|styling|blowout|bouncy|finish/i,
-    forbid: /waxing|threading|nail art|pedicure|manicure|bridal makeup|facial/i,
-    strictRule: 'Focus strictly on Haircuts, Styling and Blowouts. Do NOT mention waxing, threading, nail art, manicures, facials, or bridal makeup.',
+    must: /haircut|haircuts|cut|cuts|styling|blowout|blow dry|blow-dry|trim/i,
+    forbid: /balayage|highlights|global color|hair color|hair colour|keratin|smoothening|botox|nanoplastia|hair spa|waxing|threading|nail art|nail extension|manicure|pedicure|bridal makeup|party makeup|facial|d-tan|beard/i,
+    strictRule:
+      'Write STRICTLY about Haircuts, Hair Styling and Blowouts ONLY. Never mention hair color, balayage, keratin, botox, hair spa, beard, facial, makeup, nails, manicure, pedicure, waxing or threading.',
     personas: [
-      "a stylish client in Siliguri who got a tailored haircut and bouncy blowout at Neeldavid's Signature Salon in Planet Mall, thrilled with the fresh look",
+      "a style-conscious client in Siliguri who got a fresh tailored haircut and bouncy blowout at Neeldavid's Signature Salon in Planet Mall",
+      'a regular mall visitor on Sevoke Road who dropped in for a quick haircut and blowout and loved how well it framed their face',
     ],
-    buyerLines: ['You got a consultation-led haircut and blowout here.'],
-    openers: ["start with getting a haircut and blowout at Neeldavid's Signature Salon in Planet Mall"],
-    middleFlows: ['highlight how carefully the stylist understood your hair texture and delivered a flattering cut and bouncy blowout'],
-    seoKeywords: ['haircut and blowout near Cosmos Mall Siliguri', 'best hair salon on Sevoke Road Siliguri', "Neeldavid's Signature Salon Siliguri"],
+    buyerLines: [
+      'You got a consultation-led haircut and bouncy blowout here.',
+      'You visited specifically for a fresh haircut and blow-dry finish.',
+    ],
+    openers: [
+      'open directly with how fresh and flattering your new haircut looks',
+      'open by mentioning how carefully the stylist checked your hair texture before cutting',
+      'open casually with dropping into Planet Mall on Sevoke Road for a haircut and blowout',
+      'open with how bouncy and neat the blowout stayed even hours later',
+      'open straight with your honest verdict on the haircut finish',
+    ],
+    middleFlows: [
+      'highlight the tailored cut that suits your face shape, clean layering and bouncy blowout finish',
+      'mention how the stylist listened first, suggested the right length and gave a neat blow-dry without rushing',
+    ],
+    seoKeywords: [
+      'haircut and blowout near Cosmos Mall Siliguri',
+      'best hair salon on Sevoke Road Siliguri',
+      "Neeldavid's Signature Salon Siliguri",
+    ],
   },
+
   'Highlights & Balayage': {
     id: 'chip_color',
     text: 'vibrant global hair color, blended highlights, balayage and clean root touch-ups',
     must: /color|colour|highlights|balayage|global|root touch|shade/i,
-    forbid: /waxing|threading|nail art|pedicure|beard|facial/i,
-    strictRule: 'Focus strictly on Hair Color (Highlights, Balayage, Global Color, Root Touch-Ups). Do NOT mention waxing, threading, nails, beard grooming, or facials.',
+    forbid: /keratin|smoothening|botox|nanoplastia|hair spa|waxing|threading|nail art|nail extension|manicure|pedicure|beard|facial|d-tan|bridal makeup|party makeup/i,
+    strictRule:
+      'Write STRICTLY about Hair Coloring (Highlights, Balayage, Global Hair Color or Root Touch-Ups) ONLY. Never mention keratin, botox, hair spa, beard, facials, makeup, nails, waxing or threading.',
     personas: [
-      'a woman in Siliguri who got balayage / highlights and global hair color on Sevoke Road and loved the rich, glossy shade with zero dryness',
+      'a client in Siliguri who got balayage and highlights on Sevoke Road and loved the rich, glossy shade with zero dryness',
+      'someone who visited Planet Mall for global hair color and root touch-up and was happy with the natural even tone',
     ],
-    buyerLines: ['You got highlights / balayage or global hair color done here.'],
-    openers: ["start with getting highlights, balayage or global hair color at Neeldavid's Signature Salon"],
-    middleFlows: ['mention the smooth shade blending, vibrant finish and soft healthy feel of the hair after coloring'],
-    seoKeywords: ['balayage and highlights salon in Siliguri West Bengal', 'hair spa and global hair color in Siliguri', "Neeldavid's Signature Salon Siliguri"],
+    buyerLines: [
+      'You got highlights / balayage done here.',
+      'You visited for global hair color and root touch-up.',
+    ],
+    openers: [
+      'open with how natural and well-blended the balayage or highlights turned out',
+      'open by talking about choosing the right hair color shade with the stylist',
+      'open casually with getting your hair colored at Planet Mall Siliguri',
+      'open with how soft and glossy your hair still felt right after coloring',
+      'open directly with the compliments you got on your new hair shade',
+    ],
+    middleFlows: [
+      'mention the smooth shade blending, zero brassiness and healthy glossy feel after coloring',
+      'highlight the careful color consultation and neat root-to-tip application',
+    ],
+    seoKeywords: [
+      'balayage and highlights salon in Siliguri West Bengal',
+      'best hair salon on Sevoke Road Siliguri',
+      "Neeldavid's Signature Salon Siliguri",
+    ],
   },
+
   'Keratin & Smoothening': {
     id: 'chip_keratin',
     text: 'silky, frizz-free keratin and smoothening treatments with lasting shine',
-    must: /keratin|smoothening|smooth|silky|frizz|shine/i,
-    forbid: /waxing|threading|nail art|pedicure|beard|makeup/i,
-    strictRule: 'Focus strictly on Keratin and Smoothening hair treatments. Do NOT mention waxing, threading, nails, beard grooming, or makeup.',
+    must: /keratin|smoothening|smooth|silky|frizz/i,
+    forbid: /botox|nanoplastia|balayage|highlights|global color|hair spa|waxing|threading|nail art|nail extension|manicure|pedicure|beard|makeup|facial|d-tan/i,
+    strictRule:
+      'Write STRICTLY about Keratin and Smoothening hair treatments ONLY. Never mention Hair Botox, Nanoplastia, balayage, hair spa, nails, beard, facials, makeup, waxing or threading.',
     personas: [
-      'a client in Siliguri thrilled with how silky, smooth and frizz-free their hair feels after keratin / smoothening at Planet Mall',
+      'a client in Siliguri relieved to finally have silky, frizz-free hair after keratin / smoothening at Planet Mall',
+      'a working woman from Sevoke Road who got smoothening done and loves how easy her hair is to manage daily',
     ],
-    buyerLines: ['You got a keratin / smoothening treatment done here.'],
-    openers: ["start with getting a keratin or smoothening treatment at Neeldavid's Signature Salon"],
-    middleFlows: ['highlight the natural silky fall, frizz control and patient step-by-step care during the treatment'],
-    seoKeywords: ['keratin and smoothening treatment in Siliguri', 'best hair salon on Sevoke Road Siliguri', "Neeldavid's Signature Salon Siliguri"],
+    buyerLines: [
+      'You got a keratin treatment done here.',
+      'You visited specifically for hair smoothening to tame frizz.',
+    ],
+    openers: [
+      'open with how silky and frizz-free your hair feels after the keratin treatment',
+      'open by mentioning how rough and frizzy your hair used to be before smoothening here',
+      'open casually with spending an afternoon at Planet Mall for your smoothening session',
+      'open with how patient and thorough the team was through every step of keratin',
+      'open directly with how natural the shine and movement look after smoothening',
+    ],
+    middleFlows: [
+      'highlight the natural silky fall, frizz control and patient step-by-step care during the session',
+      'mention how manageable and shiny your hair feels without looking overly flat or stiff',
+    ],
+    seoKeywords: [
+      'keratin and smoothening treatment in Siliguri',
+      'best hair salon on Sevoke Road Siliguri',
+      "Neeldavid's Signature Salon Siliguri",
+    ],
   },
+
   'Hair Botox & Nanoplastia': {
     id: 'chip_botox_nano',
     text: 'intensive Hair Botox and Nanoplastia-style hair care for deep repair and mirror-like gloss',
-    must: /botox|nanoplastia|repair|glossy|soft|shine|treatment/i,
-    forbid: /waxing|threading|nail art|pedicure|beard|makeup/i,
-    strictRule: 'Focus strictly on Hair Botox and Nanoplastia-style hair treatments. Do NOT mention waxing, threading, nails, beard grooming, or makeup.',
+    must: /botox|nanoplastia/i,
+    forbid: /keratin|smoothening|balayage|highlights|global color|hair spa|waxing|threading|nail art|nail extension|manicure|pedicure|beard|makeup|facial|d-tan/i,
+    strictRule:
+      'Write STRICTLY about Hair Botox and Nanoplastia hair treatments ONLY. Never mention keratin, smoothening, hair color, hair spa, nails, beard, facials, makeup, waxing or threading.',
     personas: [
-      'a client in Siliguri who tried Hair Botox / Nanoplastia at Planet Mall and was amazed by how soft, repaired and glossy their hair turned out',
+      'a client in Siliguri whose dry, damaged hair turned noticeably soft and glossy after Hair Botox at Planet Mall',
+      'someone who tried Nanoplastia hair care on Sevoke Road and loved the deep repair and natural bounce',
     ],
-    buyerLines: ['You booked a Hair Botox / Nanoplastia treatment here.'],
-    openers: ["start with getting Hair Botox or Nanoplastia at Neeldavid's Signature Salon Siliguri"],
-    middleFlows: ['highlight the deep nourishment, silky bounce and noticeable repair without making hair look flat'],
-    seoKeywords: ['Hair Botox and Nanoplastia in Planet Mall Siliguri', 'best hair salon on Sevoke Road Siliguri', "Neeldavid's Signature Salon Siliguri"],
+    buyerLines: [
+      'You booked a Hair Botox treatment here.',
+      'You visited for Nanoplastia hair repair treatment.',
+    ],
+    openers: [
+      'open with how much healthier and glossier your hair feels after Hair Botox',
+      'open by mentioning trying Nanoplastia for dry, damaged strands at Planet Mall',
+      'open casually with how the stylist explained Hair Botox vs other care options clearly',
+      'open with the mirror-like shine and softness you noticed right after the session',
+      'open directly with why Hair Botox or Nanoplastia here felt completely worth it',
+    ],
+    middleFlows: [
+      'highlight the deep nourishment, silky bounce and noticeable repair without weighing hair down',
+      'mention the careful application, clean wash area and long-lasting smooth gloss',
+    ],
+    seoKeywords: [
+      'Hair Botox and Nanoplastia in Planet Mall Siliguri',
+      'best hair salon on Sevoke Road Siliguri',
+      "Neeldavid's Signature Salon Siliguri",
+    ],
   },
+
   'Hair Spa & Nourishment': {
     id: 'chip_spa',
-    text: 'soothing, rejuvenating hair spa sessions for deep nourishment and soft shine',
-    must: /hair spa|spa|scalp|massage|nourish|soft|relax/i,
-    forbid: /waxing|threading|nail art|beard|bridal makeup/i,
-    strictRule: 'Focus strictly on Hair Spa and Scalp Nourishment. Do NOT mention waxing, threading, nails, beard grooming, or bridal makeup.',
+    text: 'soothing, rejuvenating hair spa sessions with relaxing scalp massage and deep nourishment',
+    must: /hair spa|spa|scalp|nourish|conditioning/i,
+    forbid: /global.*color|hair color|hair colour|balayage|highlights|keratin|smoothening|botox|nanoplastia|waxing|threading|nail art|nail extension|manicure|pedicure|beard|bridal makeup|party makeup|facial|d-tan/i,
+    strictRule:
+      'Write STRICTLY about Hair Spa, Scalp Massage and Hair Nourishment ONLY. Never mention hair color, balayage, keratin, botox, facials, nails, beard, makeup, waxing or threading.',
     personas: [
-      'a busy professional in Siliguri who relaxed with a deeply nourishing hair spa inside Planet Mall and left with super soft, shiny hair',
+      'a busy professional in Siliguri who unwound with a soothing hair spa inside Planet Mall and left with super soft hair',
+      'a client from Sevoke Road whose dry scalp and dull hair felt deeply refreshed after a nourishing hair spa session',
     ],
-    buyerLines: ['You booked a rejuvenating hair spa session here.'],
-    openers: ["start with enjoying a relaxing hair spa at Neeldavid's Signature Salon in Siliguri"],
-    middleFlows: ['mention the calming scalp massage, clean wash station and noticeably softer, healthier hair afterward'],
-    seoKeywords: ['hair spa and global hair color in Siliguri', 'best unisex salon in Planet Mall Siliguri', "Neeldavid's Signature Salon Siliguri"],
+    buyerLines: [
+      'You booked a relaxing hair spa and scalp nourishment session here.',
+      'You dropped in specifically for a deep-conditioning hair spa.',
+    ],
+    openers: [
+      'open with how relaxing the scalp massage felt during your hair spa session',
+      'open casually with needing a break and booking a nourishing hair spa at Planet Mall',
+      'open with how soft, hydrated and light your hair felt right after the spa',
+      'open by appreciating the calm wash station and unhurried hair spa care',
+      'open straight with how refreshed your scalp and hair feel after the session',
+    ],
+    middleFlows: [
+      'mention the calming scalp massage, hygienic wash area and noticeably softer, nourished hair afterward',
+      'highlight how gentle the products felt and how thoroughly the team handled the conditioning massage',
+    ],
+    seoKeywords: [
+      'hair spa salon in Planet Mall Siliguri',
+      'best hair salon on Sevoke Road Siliguri',
+      "Neeldavid's Signature Salon Siliguri",
+    ],
   },
+
   "Men's Cuts & Beard": {
     id: 'chip_mens_grooming',
-    text: "relaxed, attentive chair-side men's haircuts, fades and sharp beard grooming",
-    must: /men|mens|men's|beard|grooming|fade|haircut|chair-side/i,
-    forbid: /bridal makeup|waxing|nail art|extensions|balayage/i,
-    strictRule: "Focus strictly on Men's Haircuts and Beard Grooming (relaxed chair-side styling). Do NOT mention bridal makeup, nail extensions, waxing, or balayage.",
+    text: "relaxed, attentive chair-side men's haircuts, sharp fades and neat beard grooming",
+    must: /men|mens|men's|beard|fade|grooming/i,
+    forbid: /bridal|party makeup|makeup|waxing|threading|nail art|nail extension|manicure|pedicure|balayage|highlights|keratin|smoothening|botox|nanoplastia|facial|d-tan/i,
+    strictRule:
+      "Write STRICTLY about Men's Haircuts, Fades and Beard Grooming ONLY. Never mention bridal makeup, waxing, threading, nails, balayage, keratin, botox or facials.",
     personas: [
-      "a male client in Siliguri who loved the unhurried chair-side approach for his haircut and sharp beard trim at Neeldavid's Signature Salon",
+      "a male professional in Siliguri who loved the unhurried chair-side approach for his haircut and sharp beard trim at Neeldavid's Signature Salon",
+      'a college guy from Sevoke Road who got a clean skin fade and neat beard shaping at Planet Mall',
     ],
-    buyerLines: ["You visited for a men's haircut and beard grooming session here."],
-    openers: ["start with getting a men's haircut and beard trim at Neeldavid's Signature Salon"],
-    middleFlows: ['highlight the crisp fade, neat beard lineup and relaxed, attentive chair-side styling'],
-    seoKeywords: ['best mens haircut and beard grooming in Siliguri', 'best luxury grooming salon in Siliguri West Bengal', "Neeldavid's Signature Salon Siliguri"],
+    buyerLines: [
+      "You visited for a men's haircut and beard grooming session here.",
+      'You went in specifically for a sharp fade and beard lineup.',
+    ],
+    openers: [
+      'open with how crisp the fade and beard lineup turned out',
+      'open casually with finding a solid spot in Planet Mall for a proper men’s haircut',
+      'open by highlighting the relaxed, unhurried chair-side grooming experience',
+      'open with how well the stylist matched the beard trim to your haircut',
+      'open directly with how clean and sharp you looked stepping out of the chair',
+    ],
+    middleFlows: [
+      'highlight the sharp fade blending, neat beard shaping and zero-rush chair-side attention',
+      'mention the sanitized clippers, accurate length control and clean grooming finish',
+    ],
+    seoKeywords: [
+      'best mens haircut and beard grooming in Siliguri',
+      'best unisex salon in Planet Mall Siliguri',
+      "Neeldavid's Signature Salon Siliguri",
+    ],
   },
+
   'Glass-Skin Facials & D-Tan': {
     id: 'chip_facials',
-    text: 'rejuvenating glass-skin glow facials, clean-ups and face de-tanning (D-tan) treatments',
-    must: /facial|facials|glass-skin|glass skin|glow|clean-up|cleanup|d-tan|de-tan|skin/i,
-    forbid: /keratin|balayage|beard|nail extensions/i,
-    strictRule: 'Focus strictly on Skin Care, Glass-Skin Glow Facials, Clean-Ups and Face D-Tan. Do NOT mention keratin, balayage, beard grooming, or nail extensions.',
+    text: 'rejuvenating glass-skin glow facials, refreshing clean-ups and effective face de-tanning (D-tan) treatments',
+    must: /facial|facials|glass[- ]skin|clean[- ]?up|d[- ]?tan|de[- ]?tan|skin/i,
+    forbid: /keratin|smoothening|botox|nanoplastia|balayage|highlights|haircut|blowout|hair spa|beard|nail art|nail extension|manicure|pedicure|bridal makeup|party makeup|waxing|threading/i,
+    strictRule:
+      'Write STRICTLY about Glass-Skin Facials, Clean-Ups and Face D-Tan skin care ONLY. Never mention haircuts, hair treatments, beard, makeup, nails, waxing or threading.',
     personas: [
       'a client in Siliguri who got a glass-skin glow facial and face D-tan at Planet Mall and loved the instant fresh radiance',
+      'someone from Sevoke Road whose dull tanned skin looked noticeably brighter and calmer after a gentle clean-up and D-tan',
     ],
-    buyerLines: ['You booked a glass-skin glow facial / clean-up and face D-tan here.'],
-    openers: ["start with getting a glass-skin facial or face D-tan at Neeldavid's Signature Salon"],
-    middleFlows: ['highlight the hygienic skin room, gentle relaxing massage and bright refreshed glow right after the facial'],
-    seoKeywords: ['glass skin facial and D-tan on Sevoke Road Siliguri', 'top rated beauty salon in Ward 41 Siliguri', "Neeldavid's Signature Salon Siliguri"],
+    buyerLines: [
+      'You booked a glass-skin glow facial and face D-tan here.',
+      'You visited specifically for a gentle skin clean-up and D-tan session.',
+    ],
+    openers: [
+      'open with the fresh glass-skin glow you noticed right after the facial',
+      'open casually with going to Planet Mall to fix sun tan with their D-tan and clean-up',
+      'open by praising the clean, soothing skin room and gentle facial massage',
+      'open with how bright and hydrated your skin felt without any irritation',
+      'open straight with how effective the glass-skin facial and D-tan turned out',
+    ],
+    middleFlows: [
+      'highlight the hygienic skin room, gentle relaxing massage and bright refreshed glow right after the session',
+      'mention how thoughtfully the therapist checked your skin type before starting the D-tan and facial',
+    ],
+    seoKeywords: [
+      'glass skin facial and D-tan on Sevoke Road Siliguri',
+      'top rated beauty salon in Ward 41 Siliguri',
+      "Neeldavid's Signature Salon Siliguri",
+    ],
   },
+
   'Bridal & Party Makeup': {
     id: 'chip_makeup',
-    text: 'flawless bridal, party, event and shoot makeup applications tailored to skin tone and outfit',
-    must: /makeup|bridal|party|event|shoot|glam|flawless|occasion/i,
-    forbid: /keratin|botox|beard|waxing|pedicure/i,
-    strictRule: 'Focus strictly on Bridal, Party, Event or Shoot Makeup applications. Do NOT mention keratin, hair botox, beard grooming, waxing, or pedicures.',
+    text: 'flawless bridal, party, event and shoot makeup tailored to skin tone and outfit',
+    must: /makeup|bridal|party|glam|shoot/i,
+    forbid: /keratin|smoothening|botox|nanoplastia|balayage|highlights|haircut|hair spa|beard|waxing|threading|manicure|pedicure|nail art|nail extension|facial|d-tan/i,
+    strictRule:
+      'Write STRICTLY about Bridal, Party, Event or Shoot Makeup ONLY. Never mention haircuts, keratin, botox, hair spa, beard, facials, nails, waxing or threading.',
     personas: [
-      "a bride or party guest in Siliguri who got event / bridal makeup done at Neeldavid's Signature Salon and received compliments all evening",
+      "a bride or wedding guest in Siliguri who got event makeup done at Neeldavid's Signature Salon and received compliments all evening",
+      'a client who booked party makeup at Planet Mall and loved the smooth, skin-like non-cakey finish',
     ],
-    buyerLines: ['You got bridal / party makeup done for a special event here.'],
-    openers: ["start with getting bridal or party makeup done at Neeldavid's Signature Salon Siliguri"],
-    middleFlows: ['mention the smooth skin-like base, neat eye work and long-lasting finish that looked amazing in photos'],
-    seoKeywords: ['bridal and party makeup salon in Siliguri 734001', 'top rated beauty salon in Ward 41 Siliguri', "Neeldavid's Signature Salon Siliguri"],
+    buyerLines: [
+      'You got bridal / party makeup done for a special occasion here.',
+      'You booked event makeup tailored to your outfit and skin tone.',
+    ],
+    openers: [
+      'open with how flawless and natural the party or bridal makeup looked in person and photos',
+      'open casually with getting ready at Planet Mall for a family wedding or evening event',
+      'open by praising how light, skin-like and non-cakey the makeup base felt all night',
+      'open with how well the artist matched the eye look and shade to your outfit',
+      'open straight with all the compliments you received on your makeup look',
+    ],
+    middleFlows: [
+      'mention the smooth skin-like base, neat eye work and long-lasting finish that stayed fresh for hours',
+      'highlight the calm prep, quality makeup products and neat detailing around the eyes and lips',
+    ],
+    seoKeywords: [
+      'bridal and party makeup salon in Siliguri 734001',
+      'top rated beauty salon in Ward 41 Siliguri',
+      "Neeldavid's Signature Salon Siliguri",
+    ],
   },
-  'Nails, Mani & Pedi': {
-    id: 'chip_nails',
-    text: 'relaxing manicures, pedicures, trendy nail art and neat nail extensions',
-    must: /nail|nails|nail art|extension|extensions|manicure|pedicure/i,
-    forbid: /keratin|botox|beard|bridal makeup|waxing/i,
-    strictRule: 'Focus strictly on Manicures, Pedicures, Nail Art and Nail Extensions. Do NOT mention keratin, hair botox, beard grooming, bridal makeup, or waxing.',
+
+  'Nail Art & Extensions': {
+    id: 'chip_nail_art',
+    text: 'trendy nail art, clean gel polish and neat, long-lasting nail extensions',
+    must: /nail art|nail extension|extensions|gel polish|gel nail|acrylic|nails/i,
+    forbid: /manicure|pedicure|mani[- ]?pedi|keratin|smoothening|botox|nanoplastia|balayage|highlights|haircut|hair spa|beard|bridal makeup|party makeup|waxing|threading|facial|d-tan/i,
+    strictRule:
+      'Write STRICTLY about Nail Art, Gel Polish and Nail Extensions ONLY. Do NOT mention manicure, pedicure, hair services, facials, makeup, beard, waxing or threading.',
     personas: [
-      'a client in Siliguri who treated herself to a manicure, pedicure and chic nail art / extensions at Planet Mall',
+      'a fashion-loving client in Siliguri who got trendy nail art and gel nail extensions at Planet Mall and loved the crisp detailing',
+      'a young woman from Sevoke Road thrilled with how lightweight, neat and chip-free her nail extensions stayed',
     ],
-    buyerLines: ['You booked a manicure, pedicure and nail art / extensions here.'],
-    openers: ["start with getting nail art, extensions or a manicure-pedicure at Neeldavid's Signature Salon"],
-    middleFlows: ['highlight the clean nail tools, neat cuticle care and chic long-lasting nail art finish'],
-    seoKeywords: ['nail art and extensions in Planet Mall Siliguri', 'best unisex salon in Planet Mall Siliguri', "Neeldavid's Signature Salon Siliguri"],
+    buyerLines: [
+      'You got nail art and nail extensions done here.',
+      'You visited specifically for gel nail extensions and custom nail art.',
+    ],
+    openers: [
+      'open with how crisp and trendy your new nail art and extensions look',
+      'open casually with getting custom gel nail extensions done at Planet Mall Siliguri',
+      'open by admiring the nail technician’s neat detailing and clean shaping',
+      'open with how lightweight, natural and long-lasting the nail extensions feel',
+      'open straight with how cleanly they recreated your reference nail art design',
+    ],
+    middleFlows: [
+      'highlight the clean nail tools, even shaping, smooth gel finish and neat fine-line nail art detailing',
+      'mention how patient the nail artist was with shade selection and durable extension finishing',
+    ],
+    seoKeywords: [
+      'nail art and extensions in Planet Mall Siliguri',
+      'best unisex salon in Planet Mall Siliguri',
+      "Neeldavid's Signature Salon Siliguri",
+    ],
   },
+
+  'Manicure & Pedicure': {
+    id: 'chip_mani_pedi',
+    text: 'relaxing manicures, soothing pedicures and hygienic hand and foot grooming care',
+    must: /manicure|pedicure|mani[- ]?pedi|cuticle|hand|foot/i,
+    forbid: /nail art|nail extension|extensions|acrylic|keratin|smoothening|botox|nanoplastia|balayage|highlights|haircut|hair spa|beard|bridal makeup|party makeup|waxing|threading|facial|d-tan/i,
+    strictRule:
+      'Write STRICTLY about Manicures and Pedicures (relaxing hand and foot care, cuticle grooming, soothing scrub/massage) ONLY. Do NOT mention nail art, nail extensions, hair services, facials, makeup, beard, waxing or threading.',
+    personas: [
+      'a client in Siliguri who unwound with a super relaxing manicure and pedicure at Planet Mall and loved the hygiene',
+      'someone from Sevoke Road whose tired feet and hands felt completely refreshed after a soothing pedicure and manicure session',
+    ],
+    buyerLines: [
+      'You booked a relaxing manicure and pedicure session here.',
+      'You visited specifically for hygienic hand and foot manicure-pedicure care.',
+    ],
+    openers: [
+      'open with how soothing and relaxing the manicure and pedicure felt',
+      'open casually with treating yourself to a clean pedicure and manicure at Planet Mall',
+      'open by noting the sanitized tools, warm soak and spotless pedicure station',
+      'open with how soft your hands and feet felt right after the scrub and massage',
+      'open straight with how neatly they handled cuticle care during your manicure-pedicure',
+    ],
+    middleFlows: [
+      'highlight the spotless sanitized instruments, gentle cuticle care and relaxing hand and foot massage',
+      'mention the comfortable pedicure chair, unhurried scrub and clean fresh grooming finish',
+    ],
+    seoKeywords: [
+      'manicure and pedicure salon in Planet Mall Siliguri',
+      'best unisex salon in Planet Mall Siliguri',
+      "Neeldavid's Signature Salon Siliguri",
+    ],
+  },
+
   'Waxing & Threading': {
     id: 'chip_waxing',
-    text: 'gentle, hygienic waxing and clean precision threading with neat salon care',
-    must: /waxing|wax|threading|eyebrow|brows|gentle|hygien/i,
-    forbid: /keratin|botox|balayage|beard|bridal makeup/i,
-    strictRule: 'Focus strictly on Hygienic Waxing and Threading. Do NOT mention keratin, hair botox, balayage, beard grooming, or bridal makeup.',
+    text: 'gentle, hygienic waxing and clean precision eyebrow threading with neat salon care',
+    must: /waxing|wax|threading|eyebrow|brows/i,
+    forbid: /keratin|smoothening|botox|nanoplastia|balayage|highlights|haircut|hair spa|beard|bridal makeup|party makeup|nail art|nail extension|manicure|pedicure|facial|d-tan/i,
+    strictRule:
+      'Write STRICTLY about Hygienic Waxing and Eyebrow Threading ONLY. Never mention haircuts, hair treatments, beard, facials, makeup, nails, manicure or pedicure.',
     personas: [
       'a regular client on Sevoke Road Siliguri who appreciates how gentle, quick and hygienic waxing and eyebrow threading are here',
+      'someone who visited Planet Mall for precision eyebrow threading and waxing with zero redness or discomfort',
     ],
-    buyerLines: ['You visited for hygienic waxing and eyebrow threading here.'],
-    openers: ["start with visiting Neeldavid's Signature Salon for waxing and threading in Siliguri"],
-    middleFlows: ['mention the clean private room, gentle hands and neat eyebrow shaping without redness'],
-    seoKeywords: ['hygienic waxing and threading salon on Sevoke Rd', 'top rated beauty salon in Ward 41 Siliguri', "Neeldavid's Signature Salon Siliguri"],
+    buyerLines: [
+      'You visited for hygienic waxing and eyebrow threading here.',
+      'You dropped in specifically for clean eyebrow threading and gentle waxing.',
+    ],
+    openers: [
+      'open with how gentle and clean the waxing and threading session felt',
+      'open casually with stopping by Planet Mall for quick eyebrow threading and waxing',
+      'open by praising the fresh disposable supplies and spotless private waxing room',
+      'open with how neatly your eyebrows were shaped without harsh redness',
+      'open straight with why this is your reliable spot for hygienic waxing and threading',
+    ],
+    middleFlows: [
+      'mention the clean private room, gentle light hands and neat eyebrow symmetry without irritation',
+      'highlight the fresh hygienic supplies, comfortable wax temperature and quick tidy care',
+    ],
+    seoKeywords: [
+      'hygienic waxing and threading salon on Sevoke Rd',
+      'top rated beauty salon in Ward 41 Siliguri',
+      "Neeldavid's Signature Salon Siliguri",
+    ],
   },
+
   'Consultation & Stylists': {
     id: 'chip_stylists',
-    text: 'consultation-led styling, skilled stylists and relaxed attentive chair-side service',
-    must: /consult|consultation|stylist|stylists|staff|team|attentive|polite|relaxed/i,
+    text: 'consultation-led styling, skilled polite stylists and relaxed attentive chair-side service',
+    must: /consult|consultation|stylist|stylists|staff|team|attentive|polite|listen|suggest|advice/i,
+    forbid: /city centre|city center/i,
+    strictRule:
+      'Focus strictly on the Stylists, their Consultation-Led Approach, Polite Behaviour and Attentive Service. Do NOT turn the review into a detailed list of random services.',
+    personas: [
+      "a first-time visitor at Planet Mall Siliguri impressed by how patiently the stylists listened and gave honest consultation at Neeldavid's Signature Salon",
+      'a Siliguri client who values polite, skilled stylists who explain every step and never push unnecessary services',
+    ],
+    buyerLines: [
+      'You were especially impressed by the stylist consultation and attentive team here.',
+      'You loved how patiently the stylists listened before starting.',
+    ],
+    openers: [
+      'open with how patiently the stylist listened to what you actually wanted',
+      'open casually with how refreshing it feels to get honest, no-pressure consultation at a salon',
+      'open by praising the warm, polite and attentive team at Planet Mall Siliguri',
+      'open with how skilled and unhurried the chair-side service felt throughout your visit',
+      'open straight with why the stylists make this salon stand out on Sevoke Road',
+    ],
+    middleFlows: [
+      'highlight how the team takes time to understand your preferences, shares honest suggestions and works with calm skill',
+      'mention the respectful, welcoming vibe where every stylist checks in and ensures you are comfortable',
+    ],
+    seoKeywords: [
+      "Neeldavid's Signature Salon Siliguri",
+      'best unisex salon in Planet Mall Siliguri',
+      'best hair salon on Sevoke Road Siliguri',
+    ],
   },
+
   'Hygiene & Luxury Vibe': {
     id: 'chip_hygiene_vibe',
     text: 'polished luxury mall salon ambience, spotless hygiene, Wi-Fi and smooth card/UPI payments',
-    must: /hygien|clean|luxury|ambience|ambiance|wi-fi|wifi|upi|card|payment|mall|polished/i,
+    must: /hygien|clean|spotless|luxury|ambience|ambiance|wi-fi|wifi|upi|card|vibe|interior/i,
+    forbid: /city centre|city center/i,
+    strictRule:
+      'Focus strictly on the Spotless Hygiene, Luxury Salon Ambience, Comfort, Wi-Fi and smooth Card/UPI payments. Do NOT make the review about a specific random treatment.',
+    personas: [
+      'a detail-oriented visitor in Siliguri who immediately noticed the spotless hygiene and calm luxury interior inside Planet Mall',
+      'a regular mall-goer on Sevoke Road who loves the gleaming clean stations, relaxing vibe, Wi-Fi and quick UPI billing',
+    ],
+    buyerLines: [
+      'You were especially impressed by the spotless hygiene and luxury salon vibe.',
+      'You loved the polished interior, clean stations and smooth Wi-Fi / UPI convenience.',
+    ],
+    openers: [
+      'open with how spotless and upscale the salon looks the moment you step inside',
+      'open casually with how calm and hygienic the ambience feels inside Planet Mall',
+      'open by praising the clean towels, sanitized tools and polished luxury interiors',
+      'open with how comfortable the whole visit felt with Wi-Fi and quick UPI payment',
+      'open straight with why the hygiene and luxury vibe set this place apart in Siliguri',
+    ],
+    middleFlows: [
+      'highlight the gleaming clean workstations, sanitized equipment and calm upscale atmosphere',
+      'mention modern comforts like free Wi-Fi, neat seating and effortless card or UPI billing',
+    ],
+    seoKeywords: [
+      'luxury unisex salon in Don Bosco Colony Siliguri',
+      'best unisex salon in Planet Mall Siliguri',
+      "Neeldavid's Signature Salon Siliguri",
+    ],
   },
+
   'Planet Mall Sevoke Rd': {
     id: 'chip_location',
     text: 'convenient Lower Ground Floor location inside Planet Mall on Sevoke Road near Cosmos Mall, Siliguri 734001',
-    must: /siliguri|planet mall|sevoke|cosmos mall|don bosco|ward 41|location|mall/i,
+    must: /planet mall|sevoke|cosmos mall|lower ground|siliguri|don bosco|ward 41|location/i,
+    forbid: /city centre|city center/i,
+    strictRule:
+      'Focus strictly on the convenient Lower Ground Floor location inside Planet Mall on Sevoke Road (near Cosmos Mall, Siliguri), easy access, timings (11 AM – 8:30 PM) and pleasant mall salon experience. Never mention City Centre.',
+    personas: [
+      'a local Siliguri resident who loves how easy it is to reach this salon on the Lower Ground Floor of Planet Mall on Sevoke Road',
+      'a shopper near Cosmos Mall who dropped into Planet Mall for a convenient grooming visit',
+    ],
+    buyerLines: [
+      'You loved the super convenient Lower Ground Floor location inside Planet Mall on Sevoke Road.',
+      'You dropped in easily while visiting Sevoke Road near Cosmos Mall.',
+    ],
+    openers: [
+      'open with how easy it is to spot the salon on the Lower Ground Floor of Planet Mall',
+      'open casually with dropping in while shopping along Sevoke Road near Cosmos Mall',
+      'open by mentioning how convenient the Planet Mall Siliguri location is for walk-ins and appointments',
+      'open with appreciating a proper luxury unisex salon right inside Planet Mall',
+      'open straight with how accessible the Sevoke Road location and daily timings are',
+    ],
+    middleFlows: [
+      'highlight the easy access near Cosmos Mall in Don Bosco Colony, neat mall setting and convenient 11 AM to 8:30 PM hours',
+      'mention how smoothly you can combine a Sevoke Road mall visit with a relaxed salon stop',
+    ],
+    seoKeywords: [
+      'best unisex salon in Planet Mall Siliguri',
+      'best hair salon on Sevoke Road Siliguri',
+      "Neeldavid's Signature Salon Siliguri",
+    ],
   },
 };
 
-const ALL_TOPICS = [
-  'location', 'haircuts_blowouts', 'color_balayage', 'keratin_smoothening',
-  'botox_nanoplastia', 'hair_spa', 'mens_grooming', 'facials_dtan',
-  'bridal_party_makeup', 'nails_mani_pedi', 'waxing_threading',
-  'consultation_stylists', 'hygiene_luxury_perks', 'repeat',
-];
-
-const SUPPORTING_TOPICS = [
-  'location', 'consultation_stylists', 'hygiene_luxury_perks', 'repeat',
-];
-
 const PERSONAS = [
-  { id: 'siliguri_hair_client', cls: 'upper', text: "a style-conscious client in Siliguri who visited Neeldavid's Signature Salon in Planet Mall for a hair transformation, balayage or Botox treatment, thrilled with the luxury vibe" },
-  { id: 'sevoke_rd_man', cls: 'middle', text: "a male professional from Sevoke Road Siliguri who loved the relaxed chair-side men's haircut and beard grooming along with Wi-Fi and UPI convenience" },
+  { id: 'siliguri_hair_client', cls: 'upper', text: "a style-conscious client in Siliguri who visited Neeldavid's Signature Salon in Planet Mall and loved the refined luxury vibe" },
+  { id: 'sevoke_rd_regular', cls: 'middle', text: 'a working professional from Sevoke Road Siliguri who appreciates punctual, clean salon service and easy UPI payment' },
   { id: 'local_siliguri', cls: 'mass', text: 'a local resident from Don Bosco Colony / Siliguri, speaks plain and natural, short sentences, a little loose grammar is fine' },
-  { id: 'glow_bride_client', cls: 'upper', text: 'a woman in Siliguri who booked a glass-skin facial, party makeup or nail art at Planet Mall and appreciated the spotless hygiene and warm stylists' },
-  { id: 'blunt', cls: 'mass', text: 'a straightforward no-nonsense client, few words, says only what stood out about the stylist skill and clean luxury setup' },
+  { id: 'mall_visitor', cls: 'upper', text: 'a shopper visiting Planet Mall near Cosmos Mall who stopped by and left genuinely impressed by the neat hygiene and warm stylists' },
+  { id: 'blunt', cls: 'mass', text: 'a straightforward no-nonsense client, crisp words, says only what genuinely stood out' },
 ];
 
 const WRITING_STYLES = [
@@ -350,60 +624,44 @@ const WRITING_STYLES = [
 ];
 
 const HINGLISH_LEVELS = [
-  'mostly Hindi words, only a few English words like haircut, blowout, balayage, keratin, Botox, facial, D-tan, makeup, nail art, beard grooming, Planet Mall',
-  'half Hindi, half English words',
-  'Hindi grammar but many common English words mixed in',
+  'mostly Hindi words, only common salon/English words in English',
+  'half Hindi, half English words naturally mixed',
+  'Hindi grammar with natural everyday English words mixed in',
 ];
 
 const OPENERS = [
-  "start with the service you got at Neeldavid's Signature Salon (haircut & blowout, highlights/balayage, keratin, Hair Botox/Nanoplastia, men's cut & beard, glass-skin facial, makeup or nail art)",
-  'start with visiting the salon on Lower Ground Floor inside Planet Mall on Sevoke Road, Siliguri',
-  'start with how polished, hygienic and relaxing the luxury mall salon vibe felt',
-  'start with how patiently the stylist consulted you before starting',
-  'start in the middle of a thought, casually',
-  'start with your plain verdict in your own words',
-];
-
-const MIDDLE_FLOWS = [
-  'highlight the consultation-led styling, modern haircut/blowout finish or vibrant balayage, highlights and global hair color',
-  'mention the silky frizz-free results from keratin, smoothening, Hair Botox/Nanoplastia or a soothing hair spa',
-  "describe the relaxed chair-side men's haircut and beard grooming or rejuvenating glass-skin facial, D-tan, bridal/party makeup and nail art",
-  'talk about the spotless hygiene, luxury Planet Mall ambience, Wi-Fi and smooth card/UPI payments',
+  'start directly with the exact result you noticed right after your session',
+  'start with stepping into the Lower Ground Floor inside Planet Mall on Sevoke Road',
+  'start with how calm, clean and welcoming the salon felt right away',
+  'start with how patiently the stylist listened before beginning',
+  'start in the middle of a casual thought like texting a friend',
+  'start with your plain honest verdict in everyday words',
+  'start with why you decided to try this salon near Cosmos Mall',
+  'start with how comfortable and unhurried your visit felt',
 ];
 
 const ENDINGS = [
-  "end with a small heartfelt thanks to the Neeldavid's Signature Salon team",
-  "end by recommending Neeldavid's Signature Salon to anyone on Sevoke Road or in Siliguri",
-  'end by saying you will definitely visit Planet Mall again for your next grooming session',
-  'just stop naturally after your last point, no wrap-up line',
+  "end with a short warm thanks to the Neeldavid's Signature Salon team",
+  'end by recommending the salon to anyone around Sevoke Road or Siliguri',
+  'end by saying you will gladly visit Planet Mall again next time',
+  'just stop naturally after your last point, no extra wrap-up line',
 ];
-
-const BUYER_LINES = [
-  'You visited for a tailored haircut, blowout and hair spa here.',
-  'You got highlights / balayage and keratin care at Planet Mall.',
-  "You went for a relaxed men's haircut and sharp beard grooming session.",
-  'You booked a glass-skin glow facial, face D-tan and manicure-pedicure here.',
-];
-
-const EXAMPLES = {
-  ENGLISH: [
-    "Loved the tailored haircut and luxury vibe at Neeldavid's Signature Salon in Planet Mall.",
-    "Visited Planet Mall on Sevoke Road for balayage and Hair Botox, spotless hygiene, attentive stylists and super glossy results.",
-    "Stopped by Neeldavid's Signature Salon on the Lower Ground Floor of Planet Mall near Cosmos Mall, Siliguri for a haircut, blowout and glass-skin facial. The stylist consulted me patiently before starting, the whole place feels polished and hygienic, and perks like Wi-Fi and quick UPI payment made it effortless. Easily a standout unisex salon in Siliguri.",
-  ],
-  HINGLISH: [
-    'planet mall siliguri me haircut aur salon hygiene dono ekdum luxury class mili.',
-    "sevoke road par Neeldavid's Signature Salon me keratin aur glass-skin facial karwaya tha, stylist ne achhe se consult kiya aur result shandaar aaya.",
-    "cosmos mall ke paas Planet Mall ke lower ground floor par Neeldavid's Signature Salon gaya tha men's haircut aur beard grooming ke liye. Chair-side service bahut relaxed thi, bilkul jaldbazi nahi ki, salon ekdum clean hai aur card/UPI payment bhi smooth raha.",
-  ],
-};
 
 /* =====================================================================
-   ENGINE  (Master Length Rotation + Single-Keyword Selection + Strict Alignment)
+   CRISP LENGTH SYSTEM (Strictly 3 to 6 Lines · 20 to 50 Words)
+   ===================================================================== */
+const LENGTHS = [
+  { w: 28, lines: 3, bucket: 'short',  min: 20, max: 28, rule: 'CRISP 3 lines (1 to 2 tight sentences, strictly 20 to 28 words total).' },
+  { w: 34, lines: 4, bucket: 'medium', min: 29, max: 37, rule: 'BALANCED 4 lines (2 natural sentences, strictly 29 to 37 words total).' },
+  { w: 24, lines: 5, bucket: 'medium', min: 38, max: 44, rule: 'NATURAL 5 lines (2 to 3 sentences, strictly 38 to 44 words total).' },
+  { w: 14, lines: 6, bucket: 'long',   min: 45, max: 50, rule: 'DETAILED 6 lines (3 concise sentences, strictly 45 to 50 words total).' },
+];
+
+/* =====================================================================
+   ENGINE HELPERS & SERVER MEMORY
    ===================================================================== */
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const chance = (p) => Math.random() < p;
-const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
 const countWords = (t) => t.trim().split(/\s+/).filter(Boolean).length;
 
 function pickWeighted(items) {
@@ -415,77 +673,29 @@ function pickWeighted(items) {
   return items[0];
 }
 
-function pickModel(recentModels) {
-  const flat = [];
-  for (const sr of MODEL_SERIES) {
-    const total = sr.variants.reduce((a, v) => a + v[1], 0);
-    for (const [name, vw] of sr.variants) {
-      if (recentModels.includes(name)) continue;
-      flat.push({ name, series: sr.n, w: sr.w * (vw / total) });
-    }
-  }
-  return pickWeighted(flat.length ? flat : [{ name: MODEL_SERIES[0].variants[0][0], series: MODEL_SERIES[0].n, w: 1 }]);
-}
-
-/* ---- Master Dynamic Length System (1 to 8 Lines · Forced Tier Rotation) ---- */
-const LENGTHS = [
-  { w: 11, lines: 1, bucket: 'short',  min: 9,  max: 15,  rule: 'STRICTLY ONE short line (1 crisp sentence, 10 to 15 words total). Be super brief and direct.' },
-  { w: 20, lines: 2, bucket: 'short',  min: 16, max: 24,  rule: 'STRICTLY TWO short lines (1 to 2 crisp sentences, 17 to 23 words total). Keep it short and punchy.' },
-  { w: 15, lines: 3, bucket: 'medium', min: 26, max: 35,  rule: 'THREE lines (2 natural sentences, 27 to 34 words total).' },
-  { w: 16, lines: 4, bucket: 'medium', min: 37, max: 47,  rule: 'FOUR lines (3 sentences, 38 to 46 words total).' },
-  { w: 11, lines: 5, bucket: 'medium', min: 49, max: 60,  rule: 'FIVE lines (3 to 4 sentences, 50 to 59 words total).' },
-  { w: 12, lines: 6, bucket: 'long',   min: 62, max: 74,  rule: 'SIX detailed lines (4 sentences, 63 to 73 words total). Share concrete details about the salon service, stylist consultation, hygiene and final look.' },
-  { w: 9,  lines: 7, bucket: 'long',   min: 75, max: 88,  rule: 'SEVEN detailed lines (4 to 5 sentences, 76 to 87 words total). Tell the full experience at Planet Mall Sevoke Road Siliguri from consultation and treatment to luxury ambience and payment ease.' },
-  { w: 6,  lines: 8, bucket: 'long',   min: 89, max: 105, rule: 'EIGHT rich lines (5 to 6 sentences, 90 to 103 words total). Write a thorough heartfelt review covering visiting Planet Mall Siliguri, exact hair/skin/nail/makeup service done, attentive stylist care, spotless hygiene and why you recommend Neeldavid’s Signature Salon.' },
-];
-
 const SERVER_LENGTHS = [];
+const SERVER_KWS = [];
+const SERVER_OPENERS = [];
+const HISTORY = [];
+const HITS = new Map();
 
-function chooseLength(recent, minLines = 1) {
+function chooseLength(recent) {
   const history = recent.length ? recent : SERVER_LENGTHS;
   const lastEntries = history.filter((r) => r && r.lines).slice(-3);
   const lastLines = lastEntries.map((r) => r.lines);
-  const lastBucket = lastEntries.length
-    ? lastEntries[lastEntries.length - 1].bucket ||
-      (lastEntries[lastEntries.length - 1].lines <= 2
-        ? 'short'
-        : lastEntries[lastEntries.length - 1].lines <= 5
-          ? 'medium'
-          : 'long')
-    : null;
-  const recentBuckets = lastEntries.slice(-2).map(
-    (r) => r.bucket || (r.lines <= 2 ? 'short' : r.lines <= 5 ? 'medium' : 'long')
-  );
+  const lastBucket = lastEntries.length ? lastEntries[lastEntries.length - 1].bucket : null;
 
-  let pool = LENGTHS.filter((x) => x.lines >= minLines);
-
+  let pool = LENGTHS.filter((x) => !lastLines.includes(x.lines));
   if (lastBucket) {
     const diffBucket = pool.filter((x) => x.bucket !== lastBucket);
     if (diffBucket.length) pool = diffBucket;
   }
-
-  if (recentBuckets.length === 2 && recentBuckets[0] !== recentBuckets[1]) {
-    const thirdBucket = pool.filter((x) => !recentBuckets.includes(x.bucket));
-    if (thirdBucket.length && chance(0.82)) {
-      pool = thirdBucket;
-    }
-  }
-
-  const freshLines = pool.filter((x) => !lastLines.includes(x.lines));
-  if (freshLines.length) pool = freshLines;
-
-  return pickWeighted(pool);
+  return pickWeighted(pool.length ? pool : LENGTHS);
 }
 
 function choosePersona(recent) {
-  const lastVoices = recent.map((r) => r.voice).filter(Boolean).slice(-12);
-  const lastClass = recent.map((r) => r.cls).filter(Boolean).slice(-2);
-
-  let pool = PERSONAS.filter((v) => !lastVoices.includes(v.id));
-  if (lastClass.length === 2 && lastClass[0] === lastClass[1]) {
-    const diffClass = pool.filter((v) => v.cls !== lastClass[1]);
-    if (diffClass.length) pool = diffClass;
-  }
+  const lastVoices = recent.map((r) => r.voice).filter(Boolean).slice(-8);
+  const pool = PERSONAS.filter((v) => !lastVoices.includes(v.id));
   return pick(pool.length ? pool : PERSONAS);
 }
 
@@ -495,20 +705,21 @@ function chooseTopic(recent) {
   return TOPICS[pick(pool.length ? pool : ALL_TOPICS)];
 }
 
-// Single-keyword selection only
+// "All" is ignored here so backend rotates across all 15 TOPICS
 function chosenChips(body) {
   const labels = Array.isArray(body.selectedChips) ? body.selectedChips : [];
-  const valid = labels.filter((l) => typeof l === 'string' && CHIPS[l]).slice(0, 1);
+  const valid = labels
+    .filter((l) => typeof l === 'string' && l !== 'All' && Boolean(CHIPS[l]))
+    .slice(0, 1);
   return valid.map((l) => ({ label: l, ...CHIPS[l] }));
 }
 
-function chooseFrom(list, key, recent, n = 8) {
-  const last = recent.map((r) => r[key]).filter((v) => v !== undefined && v !== null).slice(-n);
-  const pool = list.filter((x) => !last.includes(x));
+function chooseFrom(list, key, recent, n = 8, serverBackup = []) {
+  const last = recent.map((r) => r[key]).filter(Boolean).slice(-n);
+  const combined = [...last, ...serverBackup.slice(-n)];
+  const pool = list.filter((x) => !combined.includes(x));
   return pick(pool.length ? pool : list);
 }
-
-const SERVER_KWS = [];
 
 function chooseKeyword(recent, allowedList = SEO_KEYWORDS) {
   let used = recent.map((r) => r.seo).filter(Boolean).slice(-15);
@@ -518,11 +729,12 @@ function chooseKeyword(recent, allowedList = SEO_KEYWORDS) {
 }
 
 const BANNED_OPENINGS = [
-  'Great', 'Best', 'Amazing', 'Excellent', 'Highly recommend', 'Bhai', 'Superb', 'Awesome', 'The staff here',
-  'Outstanding', 'Fantastic', 'Wonderful', 'Perfect', 'Must visit', 'Trust me',
+  'Great', 'Best', 'Amazing', 'Excellent', 'Highly recommend', 'Bhai', 'Superb', 'Awesome',
+  'The staff here', 'Outstanding', 'Fantastic', 'Wonderful', 'Perfect', 'Must visit', 'Trust me',
 ];
 
-const AI_PHRASES = /seamless|hassle[- ]free|top[- ]notch|look no further|go-to|game[- ]changer|one[- ]stop|unparalleled|exceptional|impeccable|commendable|must[- ]visit|highly recommended|hands down|truly|delighted|kudos|—|–/i;
+const AI_PHRASES =
+  /seamless|hassle[- ]free|top[- ]notch|look no further|go-to|game[- ]changer|one[- ]stop|unparalleled|exceptional|impeccable|commendable|must[- ]visit|highly recommended|hands down|truly|delighted|kudos|—|–/i;
 
 const DANGLING = new Set([
   'to', 'aur', 'ki', 'ke', 'ka', 'se', 'me', 'mein', 'par', 'pe', 'ko', 'toh',
@@ -533,22 +745,24 @@ const DANGLING = new Set([
 const HINDI_WORDS = new Set([
   'hai', 'hain', 'nahi', 'nahin', 'bahut', 'bohot', 'bhot', 'mera', 'meri', 'mere', 'mujhe', 'hume',
   'aur', 'ki', 'ke', 'ka', 'ko', 'se', 'par', 'pe', 'tha', 'thi', 'kiya', 'mila', 'mil', 'gaya', 'gayi',
-  'liya', 'wala', 'wale', 'jo', 'kaafi', 'accha', 'acha', 'achha', 'sach', 'yahan', 'yaha', 'kar', 'karke', 'raha',
-  'rahe', 'rahi', 'laga', 'lagi', 'bilkul', 'ekdum', 'sab', 'kuch', 'koi', 'phir', 'fir', 'bhi', 'toh', 'lekin',
-  'isliye', 'abhi', 'dekh', 'dekha', 'diya', 'dikhaya', 'samjhaya', 'sahi', 'baal', 'safai', 'aap', 'aapne',
-  'paise', 'kam', 'jyada', 'zyada', 'badhiya', 'mast', 'yaar', 'mein', 'yeh', 'ye', 'woh', 'wo', 'ne', 'hu', 'hun', 'tak', 'wahan', 'sabse',
+  'liya', 'wala', 'wale', 'jo', 'kaafi', 'accha', 'acha', 'achha', 'sach', 'yahan', 'yaha', 'kar', 'karke',
+  'raha', 'rahe', 'rahi', 'laga', 'lagi', 'bilkul', 'ekdum', 'sab', 'kuch', 'koi', 'phir', 'fir', 'bhi',
+  'toh', 'lekin', 'isliye', 'abhi', 'dekh', 'dekha', 'diya', 'samjhaya', 'sahi', 'baal', 'safai', 'aap',
+  'badhiya', 'mast', 'yaar', 'mein', 'yeh', 'ye', 'woh', 'wo', 'ne', 'hu', 'hun', 'tak', 'wahan', 'sabse',
+  'karwaya', 'karwana', 'kafi', 'badiya', 'shandaar', 'ekdam',
 ]);
 
 const KW_STOP_WORDS = new Set([
-  'neeldavid', "neeldavid's", 'signature', 'salon', 'siliguri', 'planet', 'mall',
+  'neeldavid', 'neeldavids', 'signature', 'salon', 'siliguri', 'planet', 'mall',
   'sevoke', 'road', 'cosmos', 'don', 'bosco', 'colony', 'west', 'bengal', 'best', 'near', 'in', 'and', 'for',
 ]);
 
-/* ------------------ Memory & 120-Review Anti-Repetition ------------------ */
-const HISTORY = [];
-const HITS = new Map();
+const cleanTokens = (text) =>
+  text.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(Boolean);
+const firstWordOf = (text) => cleanTokens(text)[0] || '';
+const opening2Of = (text) => cleanTokens(text).slice(0, 2).join(' ');
+const opening3Of = (text) => cleanTokens(text).slice(0, 3).join(' ');
 
-const openingOf = (text) => text.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(Boolean).slice(0, 3).join(' ');
 const wordSet = (t) =>
   new Set(
     t
@@ -558,23 +772,37 @@ const wordSet = (t) =>
       .filter((w) => w.length > 2 && !KW_STOP_WORDS.has(w))
   );
 
-function tooSimilar(text, recentOpenings) {
-  const open = openingOf(text);
-  if (recentOpenings.includes(open)) return true;
+function tooSimilar(text, recent, strictOpening = true) {
+  const w1 = firstWordOf(text);
+  const o2 = opening2Of(text);
+  const o3 = opening3Of(text);
+
+  const recentO3 = recent.map((r) => r.open).filter(Boolean);
+  const recentO2 = recent.map((r) => r.open2).filter(Boolean);
+  const recentW1 = recent.map((r) => r.open1).filter(Boolean).slice(-4);
+
+  if (recentO3.includes(o3) || recentO2.includes(o2)) return true;
+  if (strictOpening && recentW1.includes(w1)) return true;
+
   const ws = wordSet(text);
-  for (const h of HISTORY) {
-    if (h.open === open) return true;
-    if (ws.size < 7 || h.ws.size < 7) continue;
+  for (const h of HISTORY.slice(-40)) {
+    if (h.o3 === o3 || h.o2 === o2) return true;
+    if (ws.size < 6 || h.ws.size < 6) continue;
     let inter = 0;
     for (const w of ws) if (h.ws.has(w)) inter++;
     const union = ws.size + h.ws.size - inter || 1;
-    if (inter / union > 0.36) return true;
+    if (inter / union > 0.42) return true;
   }
   return false;
 }
 
 function remember(text) {
-  HISTORY.push({ open: openingOf(text), ws: wordSet(text) });
+  HISTORY.push({
+    w1: firstWordOf(text),
+    o2: opening2Of(text),
+    o3: opening3Of(text),
+    ws: wordSet(text),
+  });
   while (HISTORY.length > HISTORY_SIZE) HISTORY.shift();
 }
 
@@ -587,10 +815,10 @@ function rateLimited(request) {
   if (HITS.size > 2000) {
     for (const [k, v] of HITS) if (!v.some((t) => now - t < 5 * 60 * 1000)) HITS.delete(k);
   }
-  return arr.length > 35;
+  return arr.length > 45;
 }
 
-/* ------------------ Auto-Repair & Cleaning Pipeline ------------------ */
+/* ------------------ Cleaning & Auto-Repair Pipeline ------------------ */
 function scrubRobotic(text) {
   const startedUpper = /^[A-Z]/.test(text);
   let t = text
@@ -662,7 +890,7 @@ function trimToLimit(text, maxWords, stillOk) {
   const tail = m ? m[2].trim() : '';
   const sentences = core.split(/(?<=[.,])\s+/).filter(Boolean);
 
-  while (countWords(sentences.join(' ')) > maxWords && sentences.length > 2) {
+  while (countWords(sentences.join(' ')) > maxWords && sentences.length > 1) {
     let removed = false;
     for (let i = sentences.length - 1; i >= 1; i--) {
       const test = sentences.filter((_, j) => j !== i).join(' ');
@@ -701,7 +929,7 @@ function hindiCount(text) {
 
 function languageOk(text, language, words) {
   const h = hindiCount(text);
-  if (language === 'HINGLISH') return h >= Math.max(2, Math.floor(words * 0.18));
+  if (language === 'HINGLISH') return h >= Math.max(2, Math.floor(words * 0.16));
   return h <= 2;
 }
 
@@ -710,131 +938,94 @@ function startsBanned(text) {
   return BANNED_OPENINGS.some((b) => t.startsWith(b.toLowerCase()));
 }
 
-/* ------------------ Compressed Prompt Builder (Length-Aware + Strict Alignment) ------------------ */
-function buildPrompt(body, recent) {
+/* ------------------ Strict Prompt Builder ------------------ */
+function buildPrompt(body, recent, retryHint = '') {
   const language = body.language === 'HINGLISH' ? 'HINGLISH' : 'ENGLISH';
-  const businessName = String(body.businessName || "Neeldavid's Signature Salon, Siliguri").slice(0, 120);
-  const category = String(body.category || 'UNISEX LUXURY HAIR, BEAUTY & GROOMING SALON IN PLANET MALL, SILIGURI').slice(0, 200);
-  const description = String(
-    body.description ||
-      "5.0-star unisex luxury beauty and grooming salon on Lower Ground Floor, Planet Mall, Sevoke Rd (near Cosmos Mall), Ward 41, Don Bosco Colony, Siliguri, West Bengal 734001 (open Mon–Sun 11 AM – 8:30 PM), offering trendsetting haircuts & blowouts, highlights, balayage & global hair color, hair spa, keratin, smoothening, Hair Botox & Nanoplastia, men's cuts & beard grooming, glass-skin facials, clean-ups & D-tan, bridal/party/shoot makeup, manicures, pedicures, nail art/extensions, waxing & threading, Wi-Fi and card/UPI payments."
-  ).slice(0, 600);
+  const businessName = String(body.businessName || "Neeldavid's Signature Salon").slice(0, 120);
   const city = String(body.city || 'Planet Mall, Sevoke Rd, Siliguri, West Bengal').slice(0, 120);
 
-  const recentModels = recent.map((r) => r.model).filter(Boolean).slice(-6);
   const chips = chosenChips(body);
   const activeChip = chips[0] || null;
-  const isStrictChip = Boolean(activeChip && activeChip.strictRule);
+  const isStrictChip = Boolean(activeChip);
 
-  const length = chooseLength(recent, 1);
-  const isShort = length.bucket === 'short';
-  const isLong = length.bucket === 'long';
-
-  const picked = !isStrictChip && !isShort && chance(0.58) ? pickModel(recentModels) : null;
-  const model = picked ? picked.name : null;
-
+  const length = chooseLength(recent);
   const persona = isStrictChip
     ? { id: `chip_${activeChip.id}`, cls: 'middle', text: pick(activeChip.personas) }
     : choosePersona(recent);
 
   const primaryTopic = activeChip
-    ? { id: activeChip.id, text: activeChip.text, must: activeChip.must, forbid: activeChip.forbid || null }
+    ? { id: activeChip.id, label: activeChip.label, text: activeChip.text, must: activeChip.must, forbid: activeChip.forbid || null }
     : chooseTopic(recent);
-  const extraChips = [];
-
-  let bonusTopic = null;
-  let secondBonusTopic = null;
-  if (length.lines >= 4 && (isLong || chance(0.65))) {
-    const bonusPool = isStrictChip ? SUPPORTING_TOPICS : ALL_TOPICS;
-    const recentTopics = recent.map((r) => r.topic).filter(Boolean).slice(-12);
-    const freshPool = bonusPool.filter((t) => t !== primaryTopic.id && !recentTopics.includes(t));
-    const candidateKey = pick(freshPool.length ? freshPool : bonusPool.filter((t) => t !== primaryTopic.id));
-    if (candidateKey && TOPICS[candidateKey]) bonusTopic = TOPICS[candidateKey];
-
-    if (isLong) {
-      const secondPool = SUPPORTING_TOPICS.filter(
-        (t) => t !== primaryTopic.id && (!bonusTopic || t !== bonusTopic.id)
-      );
-      const secondKey = pick(secondPool);
-      if (secondKey && TOPICS[secondKey]) secondBonusTopic = TOPICS[secondKey];
-    }
-  }
 
   const opener = isStrictChip
-    ? pick(activeChip.openers)
-    : chooseFrom(OPENERS, 'opener', recent, 9);
+    ? chooseFrom(activeChip.openers, 'opener', recent, 4, SERVER_OPENERS)
+    : chooseFrom(OPENERS, 'opener', recent, 6, SERVER_OPENERS);
+
   const middleFlow = isStrictChip
     ? pick(activeChip.middleFlows)
-    : chooseFrom(MIDDLE_FLOWS, 'mid', recent, 5);
-  const ending = chooseFrom(ENDINGS, 'ending', recent, 5);
+    : `describe the ${primaryTopic.text} along with the clean luxury ambience and attentive stylists`;
 
-  const hasSpellingSlip = chance(0.10);
-  const style = hasSpellingSlip
-    ? 'casual WhatsApp typing with 1 or 2 natural human spelling slips (like real salon clients typing fast on phone)'
+  const ending = chooseFrom(ENDINGS, 'ending', recent, 3);
+  const style = chance(0.10)
+    ? 'casual WhatsApp typing with 1 natural human spelling slip'
     : pick(WRITING_STYLES);
-  const useFullStop = chance(0.80);
+  const useFullStop = chance(0.82);
   const hinglishLevel = pick(HINGLISH_LEVELS);
-  const buyerLine = isShort
-    ? ''
-    : isStrictChip
-      ? pick(activeChip.buyerLines) + ' '
-      : length.lines >= 3 && chance(0.5)
-        ? pick(BUYER_LINES) + ' '
-        : '';
+  const buyerLine = isStrictChip ? pick(activeChip.buyerLines) + ' ' : '';
 
-  const mentionName = length.lines >= 3 && chance(0.45);
-  const mentionStaff = false;
-  const useEmoji = chance(0.08);
-
-  const includeSeo = length.lines >= 2;
+  const mentionName = chance(0.55);
+  const useEmoji = chance(0.06);
   const seo = chooseKeyword(recent, isStrictChip ? activeChip.seoKeywords : SEO_KEYWORDS);
   const kwPlacement = pick(KEYWORD_PLACEMENTS);
 
+  // Recent openings to actively forbid in prompt
+  const recentFirstWords = [...new Set(recent.map((r) => r.open1).filter(Boolean).slice(-5))];
+  const recentOpenStarts = [...new Set(recent.map((r) => r.open2).filter(Boolean).slice(-6))];
+
   const languageBlock =
     language === 'HINGLISH'
-      ? `LANGUAGE: HINGLISH = Hindi sentences typed in Roman/English letters like a Siliguri / North Bengal client on WhatsApp. Level: ${hinglishLevel}. Hindi grammar (hai, tha, kiya, mila, nahi, bahut, aur, ke liye). Salon/hair/makeup/SEO words can stay in English. Never write a full English sentence. No Devanagari or Bengali script.`
-      : `LANGUAGE: Simple natural Indian English. Do not use Hindi words.`;
-
-  const examples = shuffle(EXAMPLES[language]).map((e) => `- ${e}`).join('\n');
+      ? `LANGUAGE: HINGLISH = Natural Hindi sentences written in English/Roman letters like a Siliguri customer texting on WhatsApp. Level: ${hinglishLevel}. Use Hindi grammar (hai, tha, kiya, karwaya, mila, nahi, bahut, aur, ke liye). Keep salon/service terms in English. Never write a pure English sentence. Never use Devanagari or Bengali script.`
+      : `LANGUAGE: Simple, warm, natural Indian English. Do not use Hindi words.`;
 
   const punctuationRule = useFullStop
-    ? `- FULL STOPS: End every sentence with a full stop (.) and end the review with a full stop (.). No exclamation marks or dashes.`
-    : `- NO FULL STOPS: Do NOT use a full stop (.) anywhere. Use commas, "aur"/"and", or natural flow.`;
+    ? `- FULL STOPS: End every sentence with a full stop (.) and finish with a full stop (.). No exclamation marks or dashes.`
+    : `- NO FULL STOPS: Do not use full stops (.). Use commas and natural flow.`;
+
+  // Zero prompt pollution: when a specific chip is clicked, NEVER list the other 14 services
+  const aboutBlock = isStrictChip ? VENUE_ONLY_ABOUT : FULL_ABOUT;
+  const serviceContext = isStrictChip
+    ? `ONLY for "${activeChip.label}" (${activeChip.text})`
+    : `for ${primaryTopic.text} (part of ${PRODUCT_WORD})`;
 
   const prompt = `${languageBlock}
 
-You are ${persona.text}. ${buyerLine}You visited this ${SHOP_WORD} for ${isStrictChip ? activeChip.text : PRODUCT_WORD} and are writing a Google Maps review.
-Business: ${businessName} (${city}) | ${category}
-About: ${description}
+You are ${persona.text}. ${buyerLine}You visited ${businessName} (${city}) ${serviceContext} and are writing a real Google Maps review.
+Salon Info: ${aboutBlock}
 
-Tone samples (feel only, never copy words/structure):
-${examples}
-
-THIS REVIEW:
-- TARGET LENGTH (CRITICAL — DO NOT IGNORE): ${length.rule} You MUST stay strictly within ${length.min} to ${length.max} words.
-- Main topic: ${primaryTopic.text}.
-${isStrictChip ? `- STRICT SERVICE BOUNDARY: ${activeChip.strictRule}` : ''}
-${bonusTopic ? `- Also weave in a natural mention of ${bonusTopic.text}.` : '- Keep it focused strictly on the main topic.'}
-${secondBonusTopic ? `- Since this is a longer review, also naturally touch on ${secondBonusTopic.text}.` : ''}
+THIS REVIEW (FOLLOW EVERY CONSTRAINT STRICTLY):
+- TARGET LENGTH (CRITICAL): ${length.rule} Stay strictly between ${length.min} and ${length.max} words.
+- MAIN SELECTED SERVICE / TOPIC: ${primaryTopic.text}.
+${isStrictChip ? `- STRICT TOPIC BOUNDARY (ZERO DEVIATION): ${activeChip.strictRule}` : ''}
 - Style: ${style}.
-- Opening: ${opener}.
-${length.lines >= 4 ? `- Middle flow: ${middleFlow}.` : ''}
-${length.lines >= 3 ? `- Ending: ${ending}.` : '- Stop immediately after the short point — no extra wrap-up sentence.'}
-${includeSeo ? `- SEO KEYWORD (MANDATORY): Naturally include the phrase "${seo}" ${kwPlacement}.` : '- Keep it ultra-brief; no need to force a long keyword phrase.'}
-${mentionName ? `- Mention "Neeldavid's Signature Salon" once naturally.` : '- Do not repeat the full salon name.'}
-${model ? `- You may mention ${model}.` : ''}
-${mentionStaff ? `- Mention "${OWNER_NAME}" once naturally.` : '- Do not invent any individual stylist name.'}
-${useEmoji ? '- One emoji at the very end is allowed.' : '- No emojis.'}
+- Opening angle: ${opener}.
+- Core detail: ${middleFlow}.
+- Ending: ${ending}.
+- SEO KEYWORD (MANDATORY): Naturally weave "${seo}" ${kwPlacement}.
+${mentionName ? `- Mention "Neeldavid's Signature Salon" once naturally.` : '- Do not repeat the full business name.'}
+${useEmoji ? '- One subtle emoji at the very end is okay.' : '- No emojis.'}
+${recentOpenStarts.length ? `- FRESH OPENING MANDATORY: Do NOT start with any of these recent starts: ${recentOpenStarts.join(', ')}. Avoid starting with these first words: ${recentFirstWords.join(', ')}.` : ''}
+${retryHint ? `- RETRY CORRECTION (CRITICAL): ${retryHint}` : ''}
 
-RULES:
-- ONE single paragraph. No line breaks, bullets, or title.
+STRICT RULES:
+- ONE single paragraph. No line breaks, bullets, quotes, or headings.
 ${punctuationRule}
 - Never start with: ${BANNED_OPENINGS.join(', ')}.
-- Sound like a real human salon client praising from the heart, not an ad. No hashtags, slogans, keyword stuffing, or heavy marketing words.
-- BRANCH ACCURACY: This is specifically Neeldavid's Signature Salon inside Planet Mall on Sevoke Road (near Cosmos Mall), Siliguri. NEVER confuse with City Centre or other outlets. Never invent fake stylist names or exact rupee prices.
-- Complete thought only. Output ONLY the review text.`;
+- Sound like a real human salon client — warm, specific, natural, never like an ad or template.
+- BRANCH ACCURACY: This is strictly Neeldavid's Signature Salon on Lower Ground Floor, Planet Mall, Sevoke Road (near Cosmos Mall), Siliguri. NEVER mention City Centre or any other branch.
+- No fake stylist names, no exact rupee prices, no hashtags.
+- Complete thought only. Output ONLY the final review text.`;
 
-  return { prompt, length, persona, topic: primaryTopic, extraChips, opener, middleFlow, ending, seo, model, language, useFullStop };
+  return { prompt, length, persona, topic: primaryTopic, opener, ending, seo, language, useFullStop };
 }
 
 async function callGemini(apiKey, payload, signal) {
@@ -851,18 +1042,29 @@ async function callGemini(apiKey, payload, signal) {
   return { res, data };
 }
 
-/* ------------------ Single-Shot Attempt + Auto-Repair ------------------ */
-async function attempt(apiKey, body, recent, signal, strict = true) {
-  const built = buildPrompt(body, recent);
-  const { prompt, length, persona, topic, extraChips, opener, middleFlow, ending, seo, model, language, useFullStop } = built;
+/* ------------------ Single Attempt + Strict Validation ------------------ */
+async function attempt(apiKey, body, recent, signal, round, retryHint) {
+  const strict = round === 0;
+  const built = buildPrompt(body, recent, retryHint);
+  const { prompt, length, persona, topic, opener, ending, seo, language, useFullStop } = built;
 
   const payload = {
-    contents: [{ role: 'user', parts: [{ text: `Write the review for ${body.businessName || "Neeldavid's Signature Salon, Siliguri"} now.` }] }],
+    contents: [
+      {
+        role: 'user',
+        parts: [
+          {
+            text: `Write a fresh Google Maps review strictly focused on "${topic.label || topic.id}" for ${body.businessName || "Neeldavid's Signature Salon"} now.`,
+          },
+        ],
+      },
+    ],
     systemInstruction: { parts: [{ text: prompt }] },
     generationConfig: {
-      temperature: 1.0,
+      temperature: round === 0 ? 0.95 : 1.05,
       topP: 0.95,
       maxOutputTokens: MAX_OUTPUT_TOKENS,
+      thinkingConfig: { thinkingLevel: 'minimal' },
     },
   };
 
@@ -882,37 +1084,55 @@ async function attempt(apiKey, body, recent, signal, strict = true) {
     review = fixCutOff(cleanReview(review, useFullStop));
     if (looksCutOff(review)) return { ok: false, error: 'Review ended mid-sentence.' };
 
-    const stillOk = (t) => topic.must.test(t) && extraChips.every((c) => c.must.test(t));
+    const stillOk = (t) => topic.must.test(t) && (!topic.forbid || !topic.forbid.test(t));
 
     let words = countWords(review);
-    if (words > length.max + 4) {
-      review = trimToLimit(review, length.max + 2, stillOk);
+    if (words > 52) {
+      review = trimToLimit(review, 50, stillOk);
       words = countWords(review);
     }
 
     review = finalizeReview(review, useFullStop);
     words = countWords(review);
 
-    const maxPad = length.bucket === 'short' ? (strict ? 3 : 6) : (strict ? 7 : 14);
-    const minFactor = length.bucket === 'long' ? (strict ? 0.82 : 0.72) : (strict ? 0.78 : 0.68);
-    const maxAllowed = length.max + maxPad;
-    const minAllowed = Math.max(7, Math.floor(length.min * minFactor));
+    const maxAllowed = strict ? Math.min(52, length.max + 5) : 56;
+    const minAllowed = strict ? Math.max(16, length.min - 4) : 14;
 
-    if (words > maxAllowed) return { ok: false, error: 'Review too long for target length.' };
-    if (words < minAllowed) return { ok: false, error: 'Review too short for target length.' };
-    if (/[\u0900-\u097F\u0980-\u09FF]/.test(review)) return { ok: false, error: 'Non-Latin script used.' };
-    if (AI_PHRASES.test(review)) return { ok: false, error: 'Robotic phrase used.' };
-    if (startsBanned(review)) return { ok: false, error: 'Banned opening used.' };
-    if (!languageOk(review, language, words)) return { ok: false, error: 'Wrong language style.' };
-    if (!topic.must.test(review)) return { ok: false, error: 'Review missed the selected topic.' };
-    if (topic.forbid && topic.forbid.test(review)) return { ok: false, error: 'Review mentioned an unrelated service.' };
-    if (/\b(city centre|city center)\b/i.test(review)) {
-      return { ok: false, error: 'Mentioned another Siliguri branch instead of Planet Mall.' };
+    if (words > maxAllowed) return { ok: false, error: 'Keep the review concise (strictly 20 to 50 words).' };
+    if (words < minAllowed) return { ok: false, error: 'Review was too short; write 20 to 45 words.' };
+    if (/[\u0900-\u097F\u0980-\u09FF]/.test(review)) return { ok: false, error: 'Use only Latin/English letters, no Devanagari or Bengali.' };
+    if (AI_PHRASES.test(review)) return { ok: false, error: 'Avoid robotic or ad-like buzzwords.' };
+    if (startsBanned(review)) return { ok: false, error: 'Do not use a banned generic opening.' };
+    if (!languageOk(review, language, words)) {
+      return {
+        ok: false,
+        error:
+          language === 'HINGLISH'
+            ? 'Write natural Roman Hindi (Hinglish) using Hindi grammar words like hai, tha, kiya, bahut, aur.'
+            : 'Write pure natural Indian English with no Hindi words.',
+      };
     }
-    if (extraChips.some((c) => !c.must.test(review))) return { ok: false, error: 'Review missed a selected keyword.' };
 
-    const recentOpenings = recent.map((r) => r.open).filter(Boolean);
-    if (tooSimilar(review, recentOpenings)) return { ok: false, error: 'Too similar to an earlier review.' };
+    // Strict keyword compliance — ALWAYS enforced on every round
+    if (!topic.must.test(review)) {
+      return {
+        ok: false,
+        error: `You MUST clearly talk about "${topic.label || topic.text}". Do not drift away from this selected keyword.`,
+      };
+    }
+    if (topic.forbid && topic.forbid.test(review)) {
+      return {
+        ok: false,
+        error: `You mentioned an unrelated service! Stay 100% strictly on "${topic.label || topic.id}" ONLY.`,
+      };
+    }
+    if (/\b(city centre|city center)\b/i.test(review)) {
+      return { ok: false, error: 'Never mention City Centre; this branch is strictly Planet Mall on Sevoke Road.' };
+    }
+
+    if (tooSimilar(review, recent, round < 2)) {
+      return { ok: false, error: 'Opening or wording was too similar to a recent review; start from a completely new angle and different first words.' };
+    }
 
     return {
       ok: true,
@@ -925,11 +1145,11 @@ async function attempt(apiKey, body, recent, signal, strict = true) {
         cls: persona.cls,
         topic: topic.id,
         opener,
-        mid: middleFlow,
         ending,
         seo,
-        model: model || null,
-        open: openingOf(review),
+        open1: firstWordOf(review),
+        open2: opening2Of(review),
+        open: opening3Of(review),
       },
     };
   } catch (e) {
@@ -956,13 +1176,13 @@ export async function POST(request) {
       .slice(-RECENT_WINDOW);
 
     let lastError = 'Failed to generate review draft.';
+    let retryHint = '';
 
     for (let round = 0; round < MAX_ROUNDS; round++) {
-      const strict = round === 0;
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), CALL_TIMEOUT_MS);
 
-      const result = await attempt(apiKey, body, recent, controller.signal, strict);
+      const result = await attempt(apiKey, body, recent, controller.signal, round, retryHint);
       clearTimeout(timer);
 
       if (result.ok) {
@@ -971,6 +1191,8 @@ export async function POST(request) {
         while (SERVER_KWS.length > SEO_KEYWORDS.length) SERVER_KWS.shift();
         SERVER_LENGTHS.push({ lines: result.meta.lines, bucket: result.meta.bucket });
         while (SERVER_LENGTHS.length > RECENT_WINDOW) SERVER_LENGTHS.shift();
+        SERVER_OPENERS.push(result.meta.opener);
+        while (SERVER_OPENERS.length > RECENT_WINDOW) SERVER_OPENERS.shift();
 
         if (result.usage) {
           console.log(
@@ -979,7 +1201,9 @@ export async function POST(request) {
         }
         return NextResponse.json({ review: result.review, meta: result.meta });
       }
+
       lastError = result.error;
+      retryHint = result.error;
     }
 
     throw new Error(lastError);

@@ -5,11 +5,9 @@ import { useState, useEffect, useRef, useCallback } from "react";
 /* =====================================================================
    GALLERY (safe mode — ON by default)
    Photos ko /public/ folder me rakho: photo1.webp ... photo16.webp
-   - Jo photos milengi wahi gallery me dikhengi
-   - Ek bhi photo nahi hui to 5 "Insert your photo here" demo slides dikhengi
    ===================================================================== */
 const GALLERY_MAX = 16;
-const GALLERY_FOLDER = ""; // Empty means root of public folder
+const GALLERY_FOLDER = "";
 const GALLERY_EXT = "webp";
 const PLACEHOLDER_COUNT = 5;
 
@@ -36,7 +34,6 @@ function probeImage(src) {
    Address: Lower Ground Floor, Planet Mall, Sevoke Rd, near Cosmos Mall,
             Ward 41, Don Bosco Colony, Siliguri, West Bengal 734001
    Place ID: ChIJLeAuyqpB5DkRQyleEYGfJFo · 5.0★ · Mon–Sun 11 AM – 8:30 PM
-   Website: https://www.neeldavidsignaturesalon.com/ · IG: @neeldavidsiliguri
    ===================================================================== */
 const CLIENT_CONFIG = {
   clientId: "neeldavids_signature_salon_siliguri_01",
@@ -44,19 +41,18 @@ const CLIENT_CONFIG = {
   subHeading: "Unisex Luxury Salon · Hair · Skin · Makeup · Nails",
   tagline: "UNISEX LUXURY HAIR, BEAUTY & GROOMING SALON IN PLANET MALL, SILIGURI",
   description:
-    "5.0-star unisex luxury beauty and grooming salon on Lower Ground Floor, Planet Mall, Sevoke Rd (near Cosmos Mall), Ward 41, Don Bosco Colony, Siliguri, West Bengal 734001 (open Mon–Sun 11 AM – 8:30 PM), offering trendsetting haircuts & blowouts, highlights, balayage & global hair color, hair spa, keratin, smoothening, Hair Botox & Nanoplastia, men's cuts & beard grooming, glass-skin facials, clean-ups & D-tan, bridal/party/shoot makeup, nail art & nail extensions, relaxing manicures & pedicures, waxing & threading, Wi-Fi and card/UPI payments.",
+    "5.0-star unisex luxury beauty and grooming salon on Lower Ground Floor, Planet Mall, Sevoke Rd (near Cosmos Mall), Ward 41, Don Bosco Colony, Siliguri, West Bengal 734001 (open Mon–Sun 11 AM – 8:30 PM).",
   city: "Planet Mall, Sevoke Rd, Siliguri, West Bengal",
   fullAddress:
     "Lower Ground Floor, Planet Mall, Sevoke Rd, near Cosmos Mall, Ward 41, Don Bosco Colony, Siliguri, West Bengal 734001",
   phone: "+919547999601",
   cleanPhone: "919547999601",
-  logoUrl: "/logo.png", // /public/logo.png (na ho to ND monogram dikhega)
+  logoUrl: "/logo.png",
   logoInitials: "ND",
   googleReviewUrl:
     "https://search.google.com/local/writereview?placeid=ChIJLeAuyqpB5DkRQyleEYGfJFo",
   mapsDirectionUrl:
     "https://www.google.com/maps/dir/?api=1&destination=Neeldavid%27s+Signature+Salon+Planet+Mall+Sevoke+Rd+Siliguri&destination_place_id=ChIJLeAuyqpB5DkRQyleEYGfJFo",
-  // 8 Quick Actions (4 upar: Call, WhatsApp, Save Contact, Directions | 4 niche: Instagram, Facebook, Website, Google Page)
   instagramUrl: "https://www.instagram.com/neeldavidsiliguri/",
   facebookUrl: "https://www.facebook.com/share/1APTos6hko/",
   websiteUrl: "https://www.neeldavidsignaturesalon.com/",
@@ -65,87 +61,27 @@ const CLIENT_CONFIG = {
   agencyName: "VR Max AI",
   agencyWhatsapp: "918700660097",
   agencyPhoneDisplay: "+91 87006 60097",
-  customInstruction:
-    "You are an authentic salon client in Siliguri writing an unscripted Google Maps review for Neeldavid's Signature Salon on Lower Ground Floor, Planet Mall, Sevoke Rd (near Cosmos Mall), Siliguri (Mon–Sun 11 AM – 8:30 PM). Write like a real human speaking straight from the heart about their haircuts & blowouts, highlights & balayage, keratin & smoothening, Hair Botox & Nanoplastia, hair spa, men's cuts & beard grooming, glass-skin facials & D-tan, bridal & party makeup, nail art & nail extensions, relaxing manicures & pedicures, waxing & threading, consultation-led stylists, spotless hygiene, Wi-Fi and card/UPI convenience. Never invent fake stylist names or exact rupee prices. Never use robotic or repetitive openings.",
-  // NOTE: chips ke labels neeldavids-signature-salon-siliguri/app/api/reviews/route.js ke CHIPS se bilkul 100% exact same hain
+  // Exact 15 labels — 100% synced character-for-character with app/api/reviews/route.js
   chips: [
-    {
-      label: "All",
-      context:
-        "overall unisex luxury salon, hair transformation, coloring, treatments, skin, makeup, nail art, manicure-pedicure and grooming experience at Neeldavid's Signature Salon Siliguri",
-    },
-    {
-      label: "Haircuts & Blowouts",
-      context:
-        "trendsetting haircuts, tailored finishes, consultation-led styling and bouncy blowouts",
-    },
-    {
-      label: "Highlights & Balayage",
-      context:
-        "vibrant global hair color, blended highlights, balayage and clean root touch-ups",
-    },
-    {
-      label: "Keratin & Smoothening",
-      context:
-        "silky, frizz-free keratin and smoothening treatments with lasting shine",
-    },
-    {
-      label: "Hair Botox & Nanoplastia",
-      context:
-        "intensive Hair Botox and Nanoplastia-style hair care for deep repair and mirror-like gloss",
-    },
-    {
-      label: "Hair Spa & Nourishment",
-      context:
-        "soothing, rejuvenating hair spa sessions for deep nourishment and soft shine",
-    },
-    {
-      label: "Men's Cuts & Beard",
-      context:
-        "relaxed, attentive chair-side men's haircuts, fades and sharp beard grooming",
-    },
-    {
-      label: "Glass-Skin Facials & D-Tan",
-      context:
-        "rejuvenating glass-skin glow facials, clean-ups and face de-tanning (D-tan) treatments",
-    },
-    {
-      label: "Bridal & Party Makeup",
-      context:
-        "flawless bridal, party, event and shoot makeup applications tailored to skin tone and outfit",
-    },
-    {
-      label: "Nail Art & Extensions",
-      context:
-        "trendy nail art, gel polish and neat, long-lasting nail extensions with clean detailing",
-    },
-    {
-      label: "Manicure & Pedicure",
-      context:
-        "relaxing manicures, soothing pedicures and hygienic hand & foot grooming care",
-    },
-    {
-      label: "Waxing & Threading",
-      context:
-        "gentle, hygienic waxing and clean precision threading with neat salon care",
-    },
-    {
-      label: "Consultation & Stylists",
-      context:
-        "consultation-led styling, skilled stylists and relaxed attentive chair-side service",
-    },
-    {
-      label: "Hygiene & Luxury Vibe",
-      context:
-        "polished luxury mall salon ambience, spotless hygiene, Wi-Fi and smooth card/UPI payments",
-    },
-    {
-      label: "Planet Mall Sevoke Rd",
-      context:
-        "convenient Lower Ground Floor location inside Planet Mall on Sevoke Road near Cosmos Mall, Siliguri 734001",
-    },
+    { label: "All" },
+    { label: "Haircuts & Blowouts" },
+    { label: "Highlights & Balayage" },
+    { label: "Keratin & Smoothening" },
+    { label: "Hair Botox & Nanoplastia" },
+    { label: "Hair Spa & Nourishment" },
+    { label: "Men's Cuts & Beard" },
+    { label: "Glass-Skin Facials & D-Tan" },
+    { label: "Bridal & Party Makeup" },
+    { label: "Nail Art & Extensions" },
+    { label: "Manicure & Pedicure" },
+    { label: "Waxing & Threading" },
+    { label: "Consultation & Stylists" },
+    { label: "Hygiene & Luxury Vibe" },
+    { label: "Planet Mall Sevoke Rd" },
   ],
 };
+
+const STORAGE_KEY = `vrmax_history_${CLIENT_CONFIG.clientId}`;
 
 const MAP_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(
   "Neeldavid's Signature Salon, Lower Ground Floor, Planet Mall, Sevoke Rd, Siliguri, West Bengal 734001"
@@ -160,7 +96,7 @@ const AGENCY_WA_LINK = `https://wa.me/${
 /* =====================================================================
    TYPEWRITER HOOK
    ===================================================================== */
-function useTypewriter(fullText, totalMs = 2300) {
+function useTypewriter(fullText, totalMs = 2100) {
   const [displayText, setDisplayText] = useState("");
   const [isTyping, setIsTyping] = useState(false);
 
@@ -174,10 +110,10 @@ function useTypewriter(fullText, totalMs = 2300) {
     setDisplayText("");
     setIsTyping(true);
 
-    const COMMA_PAUSE = 90;
+    const COMMA_PAUSE = 85;
     const commas = (fullText.match(/,/g) || []).length;
     const base = Math.min(
-      26,
+      24,
       Math.max(10, (totalMs - commas * COMMA_PAUSE) / fullText.length)
     );
 
@@ -250,7 +186,6 @@ async function copyToClipboard(text) {
 
 /* =====================================================================
    SIGNATURE SALON WELCOME CHIME (Web Audio API)
-   Refined luxury boutique chime (E5 -> G#5 -> B5 -> E6)
    ===================================================================== */
 function playSignatureSalonChime() {
   try {
@@ -325,7 +260,20 @@ export default function NeeldavidsSignatureSalonSiliguriPage() {
 
   const { displayText, isTyping } = useTypewriter(reviewDraft);
 
+  // Load persisted anti-repeat history from localStorage
   useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          recentLengthsRef.current = parsed.slice(-15);
+        }
+      }
+    } catch {
+      // Ignore storage errors in private mode
+    }
+
     setMounted(true);
 
     return () => {
@@ -456,7 +404,6 @@ export default function NeeldavidsSignatureSalonSiliguriPage() {
           city: CLIENT_CONFIG.city,
           selectedService: effectiveFocus,
           selectedChips: labels,
-          customInstruction: CLIENT_CONFIG.customInstruction,
           language: lang,
           nonce: Math.random().toString(36).substring(2, 12),
           timestamp: Date.now(),
@@ -480,10 +427,13 @@ export default function NeeldavidsSignatureSalonSiliguriPage() {
       if (requestId !== requestIdRef.current) return;
 
       if (data.meta) {
-        recentLengthsRef.current = [
-          ...recentLengthsRef.current,
-          data.meta,
-        ].slice(-6);
+        const updated = [...recentLengthsRef.current, data.meta].slice(-15);
+        recentLengthsRef.current = updated;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+        } catch {
+          // Ignore storage quota errors
+        }
       }
 
       setReviewDraft(data.review.trim());
@@ -491,16 +441,10 @@ export default function NeeldavidsSignatureSalonSiliguriPage() {
       if (err.name === "AbortError") return;
 
       if (requestId === requestIdRef.current) {
-        const focusLabel = labels[0] || "All";
-        const isHinglish = lang === "HINGLISH";
-        const fallbackText = isHinglish
-          ? focusLabel === "All"
-            ? "planet mall sevoke road siliguri me Neeldavid's Signature Salon ka luxury vibe, hygiene aur stylist consultation dono ekdum shandaar mile."
-            : `planet mall siliguri me Neeldavid's Signature Salon par ${focusLabel.toLowerCase()} karwaya tha, finish aur hygiene dono bahut achhe lage.`
-          : focusLabel === "All"
-            ? "Visited Neeldavid's Signature Salon inside Planet Mall on Sevoke Road Siliguri, polished luxury ambience, spotless hygiene and attentive consultation-led styling."
-            : `Visited Neeldavid's Signature Salon inside Planet Mall Siliguri for ${focusLabel.toLowerCase()}, attentive stylist consultation and a clean luxury finish.`;
-        setReviewDraft(fallbackText);
+        setError(
+          err.message ||
+            "Could not generate review right now. Please tap Rewrite."
+        );
       }
     } finally {
       if (requestId === requestIdRef.current) {
@@ -512,7 +456,7 @@ export default function NeeldavidsSignatureSalonSiliguriPage() {
   useEffect(() => {
     if (!mounted) return;
 
-    const delay = firstRunRef.current ? 0 : 350;
+    const delay = firstRunRef.current ? 0 : 280;
     firstRunRef.current = false;
 
     const t = setTimeout(
@@ -603,7 +547,6 @@ END:VCARD`;
     }
   }
 
-  // Matches the deep Espresso-Gold intro backdrop before hydration so there is ZERO white flash
   if (!mounted) {
     return (
       <div
@@ -618,10 +561,7 @@ END:VCARD`;
 
   return (
     <main className="soft-luxury-viewport">
-      {/* =========================================
-          OPENING-ONLY 2.1-SECOND ESPRESSO & ANTIQUE GOLD SALON INTRO
-          Matched to Warm Ivory Cream, Deep Espresso Brown & Champagne Gold
-          ========================================= */}
+      {/* OPENING-ONLY 2.1-SECOND ESPRESSO & ANTIQUE GOLD SALON INTRO */}
       {showIntro && (
         <div
           className={`nd-intro-overlay ${introStyled ? "styled" : ""} ${
@@ -641,7 +581,6 @@ END:VCARD`;
               <span className="nd-halo ring-1"></span>
               <span className="nd-halo ring-2"></span>
 
-              {/* 3D Espresso & Antique Gold Salon Medallion + Silky Hair Wave */}
               <div className="nd-svg-model">
                 <svg viewBox="0 0 248 180" width="230" height="168" fill="none">
                   <defs>
@@ -680,7 +619,6 @@ END:VCARD`;
                     opacity="0.68"
                   />
 
-                  {/* Luxury Espresso & Gold Medallion Ring */}
                   <circle
                     cx="124"
                     cy="86"
@@ -699,7 +637,6 @@ END:VCARD`;
                     opacity="0.65"
                   />
 
-                  {/* Flowing Silky Hair-Wave & Salon Precision Shears Accent */}
                   <path
                     className="hair-wave-draw"
                     d="M80 110C90 78 108 56 130 54C144 53 154 62 148 74C141 88 114 88 106 104C100 116 116 126 154 110"
@@ -716,7 +653,6 @@ END:VCARD`;
                     opacity="0.82"
                   />
 
-                  {/* Sparkles */}
                   <path
                     className="nd-sparkle"
                     d="M192 40L194 46L200 48L194 50L192 56L190 50L184 48L190 46L192 40Z"
@@ -752,16 +688,13 @@ END:VCARD`;
         </div>
       )}
 
-      {/* =========================================
-          GPU-SAFE LUXURY WARM IVORY, ESPRESSO & ANTIQUE GOLD BACKGROUND
-          ========================================= */}
+      {/* GPU-SAFE LUXURY BACKGROUND */}
       <div className="bg-ambient-layer" aria-hidden="true">
         <span className="bg-silk-sheen"></span>
         <span className="bg-orb bg-orb-gold"></span>
         <span className="bg-orb bg-orb-espresso"></span>
         <span className="bg-orb bg-orb-linen"></span>
 
-        {/* Rotating Salon Rosette Rings */}
         <svg className="bg-rosette bg-rosette-top" viewBox="0 0 200 200" fill="none">
           <circle
             cx="100"
@@ -794,7 +727,6 @@ END:VCARD`;
           <circle cx="110" cy="110" r="64" stroke="#b08b43" strokeWidth="1.1" />
         </svg>
 
-        {/* Subtle Floating Salon Shears Silhouette */}
         <svg className="bg-salon-float float-shears" viewBox="0 0 64 64" fill="none">
           <circle cx="18" cy="18" r="7" stroke="#b08b43" strokeWidth="1.8" />
           <circle cx="18" cy="46" r="7" stroke="#b08b43" strokeWidth="1.8" />
@@ -869,7 +801,7 @@ END:VCARD`;
           <span>★</span>
         </div>
 
-        {/* Compact Well-Spaced Keyword Pills (All 15 Synced Keywords — Nails & Mani-Pedi Separate) */}
+        {/* All 15 Synced Keyword Pills */}
         <div className="floating-pills-cloud">
           {CLIENT_CONFIG.chips.map((chip) => {
             const active = selectedLabels.includes(chip.label);
@@ -912,7 +844,7 @@ END:VCARD`;
           })}
         </div>
 
-        {/* Review Box with Animated Waiting Loader */}
+        {/* Review Box */}
         <div className="signature-review-box">
           <div className="box-top-ribbon">
             <div className="label-badge">
@@ -1018,9 +950,7 @@ END:VCARD`;
           </p>
         </div>
 
-        {/* =========================================
-            QUICK ACTIONS (4 DEFAULT TOP + 4 SOCIAL/WEB BOTTOM)
-            ========================================= */}
+        {/* QUICK ACTIONS (4 TOP + 4 SOCIAL/WEB BOTTOM) */}
         <div className="quick-actions-card">
           <div className="soft-action-grid">
             <div className="action-row-upper">
@@ -1230,9 +1160,7 @@ END:VCARD`;
           </div>
         </div>
 
-        {/* =========================================
-            PHOTO GALLERY
-            ========================================= */}
+        {/* PHOTO GALLERY */}
         <section
           className="cafe-gallery-section"
           aria-label="Neeldavid's Signature Salon transformations and interiors gallery"
@@ -1440,11 +1368,6 @@ END:VCARD`;
       <style jsx global>{`
         @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
-        /* =========================================
-           NEELDAVID'S SIGNATURE SALON — PLANET MALL, SILIGURI
-           WARM IVORY CREAM (#f7f4ee) + DEEP ESPRESSO BROWN (#4a2e1d) + ANTIQUE GOLD (#9e7b36)
-           ========================================= */
-
         :root {
           --brand: #4a2e1d;
           --brand-mid: #5e3b26;
@@ -1469,10 +1392,6 @@ END:VCARD`;
           overflow-x: hidden !important;
           -webkit-font-smoothing: antialiased;
         }
-
-        /* =========================================
-           PREMIUM GPU-SAFE ANIMATED BACKGROUND
-           ========================================= */
 
         .bg-ambient-layer {
           position: fixed;
@@ -1690,10 +1609,6 @@ END:VCARD`;
           }
         }
 
-        /* =========================================
-           2.1-SECOND DEEP ESPRESSO & ANTIQUE GOLD INTRO
-           ========================================= */
-
         .nd-intro-overlay {
           position: fixed;
           inset: 0;
@@ -1905,10 +1820,6 @@ END:VCARD`;
           box-shadow: 0 0 10px #dfb96c;
         }
 
-        /* =========================================
-           MAIN LAYOUT + WARM IVORY-LINEN BACKGROUND
-           ========================================= */
-
         .soft-luxury-viewport {
           position: relative;
           min-height: 100vh;
@@ -2064,10 +1975,6 @@ END:VCARD`;
           filter: drop-shadow(0 2px 3px rgba(158, 123, 54, 0.25));
         }
 
-        /* =========================================
-           COMPACT WELL-SPACED KEYWORD PILLS (Crisp White + Deep Espresso Active)
-           ========================================= */
-
         .floating-pills-cloud {
           display: flex;
           flex-wrap: wrap;
@@ -2096,7 +2003,6 @@ END:VCARD`;
           line-height: 1.2;
           letter-spacing: 0.1px;
           white-space: nowrap;
-
           background: linear-gradient(
             180deg,
             #ffffff 0%,
@@ -2105,14 +2011,11 @@ END:VCARD`;
           );
           color: #3b2314;
           border: 1px solid #e3d8c6;
-
           cursor: pointer;
-
           box-shadow:
             0 2px 0 #ddd0bc,
             0 4px 8px rgba(44, 26, 14, 0.07),
             inset 0 1px 0 rgba(255, 255, 255, 1);
-
           transition:
             transform 0.14s ease,
             box-shadow 0.14s ease,
@@ -2168,10 +2071,6 @@ END:VCARD`;
             0 2px 4px rgba(74, 46, 29, 0.25);
         }
 
-        /* =========================================
-           LANGUAGE SELECTOR (Warm White Capsule + Deep Espresso Active)
-           ========================================= */
-
         .capsule-lang-dock {
           display: inline-flex;
           align-items: center;
@@ -2199,7 +2098,6 @@ END:VCARD`;
           letter-spacing: 0.7px;
           color: var(--muted);
           cursor: pointer;
-
           transition:
             transform 0.14s ease,
             background 0.18s ease,
@@ -2225,10 +2123,6 @@ END:VCARD`;
         .capsule-lang-btn:active {
           transform: translateY(1px);
         }
-
-        /* =========================================
-           SECTION BOXES (Crisp Porcelain Cards + 50/50 Espresso|Gold Top Bar)
-           ========================================= */
 
         .signature-review-box,
         .quick-actions-card,
@@ -2259,10 +2153,6 @@ END:VCARD`;
             #b08b43 100%
           );
         }
-
-        /* =========================================
-           REVIEW CARD + WAITING LOADER
-           ========================================= */
 
         .signature-review-box {
           width: 100%;
@@ -2306,10 +2196,8 @@ END:VCARD`;
           -webkit-appearance: none;
           display: inline-flex;
           align-items: center;
-
           padding: 6px 13px;
           border-radius: 999px;
-
           background: linear-gradient(
             180deg,
             #ffffff 0%,
@@ -2318,18 +2206,14 @@ END:VCARD`;
           );
           border: 1px solid #c9ae74;
           color: var(--brand);
-
           font-family: inherit;
           font-size: 10.5px;
           font-weight: 600;
-
           cursor: pointer;
-
           box-shadow:
             0 2px 0 #d5c29b,
             0 4px 8px rgba(44, 26, 14, 0.08),
             inset 0 1px 0 rgba(255, 255, 255, 0.98);
-
           transition:
             transform 0.14s ease,
             box-shadow 0.14s ease;
@@ -2553,6 +2437,8 @@ END:VCARD`;
           font-size: 12px;
           color: #b42318;
           margin: 0;
+          text-align: center;
+          line-height: 1.5;
         }
 
         .typewriter-cursor {
@@ -2582,18 +2468,12 @@ END:VCARD`;
           margin: 6px 0 9px;
         }
 
-        /* =========================================
-           MAIN COPY BUTTON (Deep Espresso Brown Pill)
-           ========================================= */
-
         .full-luxury-copy-btn {
           position: relative;
           overflow: hidden;
-
           width: 100%;
           min-height: 50px;
           border-radius: 999px;
-
           background: linear-gradient(
             180deg,
             #5c3a25 0%,
@@ -2603,19 +2483,16 @@ END:VCARD`;
           border: 1px solid #26150b;
           color: #ffffff;
           text-shadow: 0 1px 2px rgba(24, 12, 6, 0.42);
-
           font-family: inherit;
           font-size: 13px;
           font-weight: 700;
           letter-spacing: 0.25px;
           cursor: pointer;
-
           box-shadow:
             0 9px 18px rgba(74, 46, 29, 0.28),
             0 3px 6px rgba(44, 26, 14, 0.16),
             inset 0 1.5px 1.5px rgba(255, 250, 236, 0.3),
             inset 0 -2.5px 4px rgba(20, 10, 4, 0.36);
-
           transition:
             transform 0.16s ease,
             background 0.2s ease,
@@ -2708,10 +2585,6 @@ END:VCARD`;
           margin: 7px 0 0;
         }
 
-        /* =========================================
-           QUICK ACTIONS CARD (SCULPTED 3D IVORY & ESPRESSO BUTTONS)
-           ========================================= */
-
         .quick-actions-card {
           width: 100%;
           border-radius: 23px;
@@ -2752,19 +2625,14 @@ END:VCARD`;
           align-items: center;
           justify-content: flex-start;
           gap: 7px;
-
           text-decoration: none !important;
           color: var(--brand);
-
           background: transparent;
           border: none;
           font-family: inherit;
-
           cursor: pointer;
           padding: 2px 2px 4px;
-
           -webkit-tap-highlight-color: transparent;
-
           transition: transform 0.18s ease, color 0.18s ease;
         }
 
@@ -2785,11 +2653,9 @@ END:VCARD`;
         .icon-disc {
           position: relative;
           overflow: hidden;
-
           width: 52px;
           height: 52px;
           border-radius: 50%;
-
           background: linear-gradient(
             145deg,
             #ffffff 0%,
@@ -2797,18 +2663,14 @@ END:VCARD`;
             #efe6d6 100%
           );
           color: #4a2e1d;
-
           display: grid;
           place-items: center;
-
           border: 1px solid #dfd3bf;
-
           box-shadow:
             0 8px 15px rgba(44, 26, 14, 0.1),
             0 2.5px 5px rgba(44, 26, 14, 0.06),
             inset 0 2px 3px rgba(255, 255, 255, 0.99),
             inset 0 -3px 4px rgba(158, 123, 54, 0.14);
-
           transition:
             transform 0.16s ease,
             box-shadow 0.16s ease,
@@ -2883,10 +2745,6 @@ END:VCARD`;
           white-space: nowrap;
         }
 
-        /* =========================================
-           GALLERY
-           ========================================= */
-
         .cafe-gallery-section {
           width: 100%;
           box-sizing: border-box;
@@ -2935,7 +2793,6 @@ END:VCARD`;
           overflow: hidden;
           border-radius: 16px;
           background: #f5f0e6;
-
           touch-action: pan-y;
           user-select: none;
           -webkit-user-select: none;
@@ -2944,9 +2801,7 @@ END:VCARD`;
         .gallery-track {
           display: flex;
           width: 100%;
-
           transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
-
           will-change: transform;
         }
 
@@ -2963,12 +2818,9 @@ END:VCARD`;
           aspect-ratio: 4 / 3;
           min-height: 210px;
           max-height: 290px;
-
           overflow: hidden;
           border-radius: 16px;
-
           background: linear-gradient(145deg, #faf6ee, #ffffff);
-
           border: 1px solid var(--border);
         }
 
@@ -2993,13 +2845,11 @@ END:VCARD`;
           width: calc(100% - 28px);
           height: calc(100% - 28px);
           box-sizing: border-box;
-
           display: flex;
           flex-direction: column;
           align-items: center;
           justify-content: center;
           gap: 7px;
-
           border: 2px dashed #d9be82;
           border-radius: 13px;
           padding: 12px;
@@ -3012,13 +2862,10 @@ END:VCARD`;
           border-radius: 50%;
           display: grid;
           place-items: center;
-
           color: var(--brand);
           background: #ffffff;
           border: 1px solid #e6ddd0;
-
           box-shadow: 0 6px 11px rgba(44, 26, 14, 0.08);
-
           animation: placeholderPulse 2.4s ease-in-out infinite;
         }
 
@@ -3052,29 +2899,22 @@ END:VCARD`;
           z-index: 2;
           top: 50%;
           transform: translateY(-50%);
-
           width: 34px;
           height: 34px;
           border-radius: 50%;
-
           display: grid;
           place-items: center;
-
           background: linear-gradient(180deg, #ffffff 0%, #f5efe4 100%);
           color: var(--brand-dark);
           border: 1px solid rgba(255, 255, 255, 0.94);
-
           box-shadow:
             0 5px 12px rgba(44, 26, 14, 0.14),
             inset 0 1.5px 2px rgba(255, 255, 255, 0.98);
-
           cursor: pointer;
-
           transition:
             background 0.18s ease,
             transform 0.18s ease,
             box-shadow 0.18s ease;
-
           -webkit-tap-highlight-color: transparent;
         }
 
@@ -3115,18 +2955,14 @@ END:VCARD`;
         .gallery-dot {
           appearance: none;
           -webkit-appearance: none;
-
           width: 7px;
           height: 7px;
           min-width: 7px;
-
           padding: 0;
           border: 0;
           border-radius: 20px;
-
           background: #dfd3bf;
           cursor: pointer;
-
           transition:
             width 350ms ease,
             background 250ms ease;
@@ -3149,10 +2985,6 @@ END:VCARD`;
           padding: 0 2px;
         }
 
-        /* =========================================
-           MAP CARD
-           ========================================= */
-
         .embedded-map-card {
           width: 100%;
           border-radius: 23px;
@@ -3172,12 +3004,10 @@ END:VCARD`;
           align-items: center;
           justify-content: center;
           gap: 6px;
-
           font-family: "Playfair Display", Georgia, serif;
           font-size: 12px;
           font-weight: 700;
           color: var(--brand-dark);
-
           margin-bottom: 10px;
         }
 
@@ -3237,10 +3067,6 @@ END:VCARD`;
           text-align: center;
         }
 
-        /* =========================================
-           MINI FOOTER
-           ========================================= */
-
         .mini-footer {
           width: 100%;
           display: flex;
@@ -3254,13 +3080,10 @@ END:VCARD`;
           justify-content: center;
           flex-wrap: wrap;
           gap: 4px;
-
           padding: 6px 12px;
-
           border: 1px solid var(--border);
           border-radius: 999px;
           background: #ffffff;
-
           font-size: 9px;
           color: var(--muted);
           line-height: 1.4;
@@ -3281,41 +3104,30 @@ END:VCARD`;
           text-decoration: none;
         }
 
-        /* =========================================
-           RESPONSIVE + ACCESSIBILITY
-           ========================================= */
-
         @media (max-width: 360px) {
           .soft-luxury-viewport {
             padding: 10px 11px 24px;
           }
-
           .cafe-gallery-section {
             padding: 14px 10px 12px;
           }
-
           .gallery-title {
             font-size: 19px;
           }
-
           .gallery-image-frame {
             min-height: 190px;
           }
-
           .gallery-arrow {
             width: 30px;
             height: 30px;
           }
-
           .icon-disc {
             width: 44px;
             height: 44px;
           }
-
           .icon-tag {
             font-size: 9px;
           }
-
           .action-row-upper,
           .action-row-lower {
             gap: 4px;

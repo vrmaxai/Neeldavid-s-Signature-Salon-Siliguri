@@ -1,3 +1,4 @@
+```react
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
@@ -44,7 +45,7 @@ const CLIENT_CONFIG = {
   subHeading: "Unisex Luxury Salon · Hair · Skin · Makeup · Nails",
   tagline: "UNISEX LUXURY HAIR, BEAUTY & GROOMING SALON IN PLANET MALL, SILIGURI",
   description:
-    "5.0-star unisex luxury beauty and grooming salon on Lower Ground Floor, Planet Mall, Sevoke Rd (near Cosmos Mall), Ward 41, Don Bosco Colony, Siliguri, West Bengal 734001 (open Mon–Sun 11 AM – 8:30 PM), offering trendsetting haircuts & blowouts, highlights, balayage & global hair color, hair spa, keratin, smoothening, Hair Botox & Nanoplastia, men's cuts & beard grooming, glass-skin facials, clean-ups & D-tan, bridal/party/shoot makeup, manicures, pedicures, nail art/extensions, waxing & threading, Wi-Fi and card/UPI payments.",
+    "5.0-star unisex luxury beauty and grooming salon on Lower Ground Floor, Planet Mall, Sevoke Rd (near Cosmos Mall), Ward 41, Don Bosco Colony, Siliguri, West Bengal 734001 (open Mon–Sun 11 AM – 8:30 PM), offering trendsetting haircuts & blowouts, highlights, balayage & global hair color, hair spa, keratin, smoothening, Hair Botox & Nanoplastia, men's cuts & beard grooming, glass-skin facials, clean-ups & D-tan, bridal/party/shoot makeup, nail art & nail extensions, relaxing manicures & pedicures, waxing & threading, Wi-Fi and card/UPI payments.",
   city: "Planet Mall, Sevoke Rd, Siliguri, West Bengal",
   fullAddress:
     "Lower Ground Floor, Planet Mall, Sevoke Rd, near Cosmos Mall, Ward 41, Don Bosco Colony, Siliguri, West Bengal 734001",
@@ -56,23 +57,23 @@ const CLIENT_CONFIG = {
     "https://maps.app.goo.gl/sakHWWvqemXoAng77?g_st=ac",
   mapsDirectionUrl:
     "https://www.google.com/maps/dir/?api=1&destination=Neeldavid%27s+Signature+Salon+Planet+Mall+Sevoke+Rd+Siliguri&destination_place_id=ChIJLeAuyqpB5DkRQyleEYGfJFo",
-  // 8 Quick Actions (active links automatically show nicely)
+  // 8 Quick Actions (4 upar: Call, WhatsApp, Save Contact, Directions | 4 niche: Instagram, Facebook, Website, Google Page)
   instagramUrl: "https://www.instagram.com/neeldavidsiliguri/",
-  facebookUrl: "",
+  facebookUrl: "https://www.facebook.com/share/1APTos6hko/",
   websiteUrl: "https://www.neeldavidsignaturesalon.com/",
   googlePageUrl:
-    "https://www.google.com/maps/place/?q=place_id:ChIJLeAuyqpB5DkRQyleEYGfJFo",
+    "https://www.google.com/maps/search/?api=1&query=Neeldavid%27s+Signature+Salon+Siliguri&query_place_id=ChIJLeAuyqpB5DkRQyleEYGfJFo",
   agencyName: "VR Max AI",
   agencyWhatsapp: "918700660097",
   agencyPhoneDisplay: "+91 87006 60097",
   customInstruction:
-    "You are an authentic salon client in Siliguri writing an unscripted Google Maps review for Neeldavid's Signature Salon on Lower Ground Floor, Planet Mall, Sevoke Rd (near Cosmos Mall), Siliguri (Mon–Sun 11 AM – 8:30 PM). Write like a real human speaking straight from the heart about their haircuts & blowouts, highlights & balayage, keratin & smoothening, Hair Botox & Nanoplastia, hair spa, men's cuts & beard grooming, glass-skin facials & D-tan, bridal & party makeup, manicures/pedicures & nail art/extensions, waxing & threading, consultation-led stylists, spotless hygiene, Wi-Fi and card/UPI convenience. Never invent fake stylist names or exact rupee prices. Never use robotic or repetitive openings.",
+    "You are an authentic salon client in Siliguri writing an unscripted Google Maps review for Neeldavid's Signature Salon on Lower Ground Floor, Planet Mall, Sevoke Rd (near Cosmos Mall), Siliguri (Mon–Sun 11 AM – 8:30 PM). Write like a real human speaking straight from the heart about their haircuts & blowouts, highlights & balayage, keratin & smoothening, Hair Botox & Nanoplastia, hair spa, men's cuts & beard grooming, glass-skin facials & D-tan, bridal & party makeup, nail art & nail extensions, relaxing manicures & pedicures, waxing & threading, consultation-led stylists, spotless hygiene, Wi-Fi and card/UPI convenience. Never invent fake stylist names or exact rupee prices. Never use robotic or repetitive openings.",
   // NOTE: chips ke labels neeldavids-signature-salon-siliguri/app/api/reviews/route.js ke CHIPS se bilkul 100% exact same hain
   chips: [
     {
       label: "All",
       context:
-        "overall unisex luxury salon, hair transformation, coloring, treatments, skin, makeup, nails and grooming experience at Neeldavid's Signature Salon Siliguri",
+        "overall unisex luxury salon, hair transformation, coloring, treatments, skin, makeup, nail art, manicure-pedicure and grooming experience at Neeldavid's Signature Salon Siliguri",
     },
     {
       label: "Haircuts & Blowouts",
@@ -115,9 +116,14 @@ const CLIENT_CONFIG = {
         "flawless bridal, party, event and shoot makeup applications tailored to skin tone and outfit",
     },
     {
-      label: "Nails, Mani & Pedi",
+      label: "Nail Art & Extensions",
       context:
-        "relaxing manicures, pedicures, trendy nail art and neat nail extensions",
+        "trendy nail art, gel polish and neat, long-lasting nail extensions with clean detailing",
+    },
+    {
+      label: "Manicure & Pedicure",
+      context:
+        "relaxing manicures, soothing pedicures and hygienic hand & foot grooming care",
     },
     {
       label: "Waxing & Threading",
@@ -329,7 +335,7 @@ export default function NeeldavidsSignatureSalonSiliguriPage() {
     };
   }, []);
 
-  // Opening-only 2.1-Second Emerald & Champagne Gold Signature Salon Intro
+  // Opening-only 2.1-Second Espresso & Champagne Gold Signature Salon Intro
   useEffect(() => {
     if (!mounted) return;
 
@@ -598,7 +604,6 @@ END:VCARD`;
     }
   }
 
-  // Matches the deep Emerald-Sage intro backdrop before hydration so there is ZERO white flash
   // Matches the deep Espresso-Gold intro backdrop before hydration so there is ZERO white flash
   if (!mounted) {
     return (
@@ -865,7 +870,7 @@ END:VCARD`;
           <span>★</span>
         </div>
 
-        {/* Compact Well-Spaced Keyword Pills (All 14 Synced Keywords) */}
+        {/* Compact Well-Spaced Keyword Pills (All 15 Synced Keywords — Nails & Mani-Pedi Separate) */}
         <div className="floating-pills-cloud">
           {CLIENT_CONFIG.chips.map((chip) => {
             const active = selectedLabels.includes(chip.label);
@@ -1241,7 +1246,7 @@ END:VCARD`;
             <h2 className="gallery-title">Explore Transformations &amp; Vibe</h2>
 
             <p className="gallery-subtitle">
-              Haircuts, balayage, keratin, Botox, facials, makeup &amp; nail art
+              Haircuts, balayage, keratin, Botox, facials, makeup, nails &amp; mani-pedi
             </p>
           </div>
 
@@ -2579,7 +2584,7 @@ END:VCARD`;
         }
 
         /* =========================================
-           MAIN COPY BUTTON (Deep Espresso Brown Pill — Matches Reference CTA)
+           MAIN COPY BUTTON (Deep Espresso Brown Pill)
            ========================================= */
 
         .full-luxury-copy-btn {

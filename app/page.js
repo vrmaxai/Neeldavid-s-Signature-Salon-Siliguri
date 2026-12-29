@@ -53,7 +53,7 @@ const CLIENT_CONFIG = {
   logoUrl: "/logo.png", // /public/logo.png (na ho to ND monogram dikhega)
   logoInitials: "ND",
   googleReviewUrl:
-    "https://search.google.com/local/writereview?placeid=ChIJLeAuyqpB5DkRQyleEYGfJFo",
+    "https://maps.app.goo.gl/sakHWWvqemXoAng77?g_st=ac",
   mapsDirectionUrl:
     "https://www.google.com/maps/dir/?api=1&destination=Neeldavid%27s+Signature+Salon+Planet+Mall+Sevoke+Rd+Siliguri&destination_place_id=ChIJLeAuyqpB5DkRQyleEYGfJFo",
   // 8 Quick Actions (active links automatically show nicely)
